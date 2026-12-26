@@ -32,8 +32,7 @@ return [
     | Caminhos que tem versao em ingles (o prefixo "/en" so se aplica a estes).
     | "/" e a pagina inicial. Um caminho vale tambem para tudo o que vem a
     | seguir: "/empregos" inclui "/empregos/<slug>". As landings de SEO, a
-    | biblioteca de documentos, os termos, o quiz e a API continuam so em
-    | portugues e por isso os links para elas nao levam "/en".
+    | biblioteca de documentos e o quiz continuam so em portugues e por isso os links para elas nao levam "/en".
     */
     'translated' => [
         '/about',
@@ -42,13 +41,14 @@ return [
         '/categories',
         '/pesquisar',
         '/modelos-de-curriculos',
+        '/terms',
+        '/api-docs',
         '/ao', '/br', '/mz', '/int', '/pt',
     ],
 
     // Paginas que ja tinham uma versao propria em ingles, com outro endereco.
     'extra_alternates' => [
         '/onlineocr' => '/en/onlineocr',
-        '/dashboard' => '/en/dashboard',
     ],
 
 ];

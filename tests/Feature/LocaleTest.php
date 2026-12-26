@@ -81,7 +81,7 @@ class LocaleTest extends TestCase
         // Em portugues nada leva ao /en, a nao ser o seletor de idioma e o hreflang.
         $pt = preg_replace('#<link rel="alternate" hreflang[^>]*>#', '', $this->get('/')->getContent());
         $pt = preg_replace('#<li class="nav-item d-flex align-items-center language-switcher".*?</li>#s', '', $pt);
-        $this->assertStringNotContainsString(url('/en/'), str_replace(['/en/onlineocr', '/en/dashboard'], '', $pt));
+        $this->assertStringNotContainsString(url('/en/'), str_replace('/en/onlineocr', '', $pt));
     }
 
     /** @test */
@@ -141,21 +141,50 @@ class LocaleTest extends TestCase
     /** @test */
     public function paginas_so_em_portugues_nao_tem_versao_inglesa_e_o_seletor_leva_ao_inicio_ingles(): void
     {
-        $terms = $this->get('/terms')->assertOk()->getContent();
+        $docs = $this->get('/biblioteca-de-documentos-legais')->assertOk()->getContent();
 
-        $this->assertStringNotContainsString('hreflang="en" href', $terms);
-        $this->assertStringContainsString('href="' . url('/en') . '" hreflang="en"', $terms);
+        $this->assertStringNotContainsString('hreflang="en" href', $docs);
+        $this->assertStringContainsString('href="' . url('/en') . '" hreflang="en"', $docs);
 
-        $this->get('/en/terms')->assertNotFound();
+        $this->get('/en/biblioteca-de-documentos-legais')->assertNotFound();
         $this->get('/en/vagas-de-emprego-em-angola')->assertNotFound();
     }
 
     /** @test */
-    public function as_ferramentas_tem_a_sua_versao_inglesa_existente(): void
+    public function o_menu_ferramentas_foi_removido_e_o_dashboard_deixou_de_existir(): void
     {
-        $html = $this->get('/en')->getContent();
+        $this->get('/dashboard')->assertNotFound();
+        $this->get('/en/dashboard')->assertNotFound();
 
-        $this->assertStringContainsString('href="' . url('/en/dashboard') . '"', $html);
+        foreach (['/', '/en'] as $path) {
+            $html = $this->get($path)->getContent();
+            $this->assertStringNotContainsString('/dashboard', $html);
+            $this->assertStringNotContainsString('bi-tools', $html);
+        }
+
+        $xml = $this->get('/sitemap-pages.xml')->getContent();
+        $this->assertStringNotContainsString('dashboard', $xml);
+    }
+
+    /** @test */
+    public function termos_e_documentacao_da_api_tem_versao_inglesa(): void
+    {
+        $pt = $this->get('/terms')->assertOk()->getContent();
+        $en = $this->get('/en/terms')->assertOk()->getContent();
+        $this->assertStringContainsString('Termos e Condições de Uso', $pt);
+        $this->assertStringNotContainsString('courtesy translation', $pt);
+        $this->assertStringContainsString('Terms and Conditions of Use', $en);
+        $this->assertStringContainsString('courtesy translation', $en);
+        $this->assertStringNotContainsString('Termos e Condições de Uso', $en);
+        $this->assertStringContainsString('hreflang="en" href="' . url('/en/terms') . '"', $pt);
+
+        $pt = $this->get('/api-docs')->assertOk()->getContent();
+        $en = $this->get('/en/api-docs')->assertOk()->getContent();
+        $this->assertStringContainsString('Listar vagas', $pt);
+        $this->assertStringContainsString('1. List jobs', $en);
+        $this->assertStringNotContainsString('Listar vagas', $en);
+        // Exemplos de codigo ficam iguais.
+        $this->assertStringContainsString("fetch('https://empregosyoyota.net/api/jobs'", $en);
     }
 
     /** @test */
@@ -184,7 +213,7 @@ class LocaleTest extends TestCase
     {
         $xml = $this->get('/sitemap-pages.xml')->assertOk()->getContent();
 
-        foreach (['/en', '/en/empregos', '/en/articles', '/en/about', '/en/int/empregos'] as $path) {
+        foreach (['/en', '/en/empregos', '/en/articles', '/en/about', '/en/int/empregos', '/en/terms', '/en/api-docs'] as $path) {
             $this->assertStringContainsString('<loc>' . url($path) . '</loc>', $xml);
         }
         $this->assertStringNotContainsString('/en/vagas-de-emprego', $xml);

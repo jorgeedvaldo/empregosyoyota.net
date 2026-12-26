@@ -70,13 +70,13 @@ $translatedRoutes = function () {
 
     Route::get('/modelos-de-curriculos', [CurriculoController::class, 'index']);
     Route::get('/modelos-de-curriculos/{slug}', [CurriculoController::class, 'getBySlug']);
+    Route::get('/terms', [TermController::class, 'index'])->name('terms');
+    Route::get('/api-docs', [ApiDocController::class, 'index'])->name('api.docs');
 };
 
 Route::group([], $translatedRoutes);
 Route::prefix('en')->name('en.')->group($translatedRoutes);
 
-Route::get('/terms', [TermController::class, 'index'])->name('terms');
-Route::get('/api-docs', [ApiDocController::class, 'index'])->name('api.docs');
 Route::get('/vagas-de-emprego-em-angola', [JobController::class, 'vagasAngola'])->name('vagas.angola');
 
 // Landings SEO de vagas (Brasil, Mocambique e cidades) geradas a partir de config/landings.php
@@ -95,8 +95,8 @@ Route::get('/biblioteca-de-documentos-legais', [DocumentLibraryController::class
 Route::get('/onlineocr', [OcrController::class, 'index'])->name('ocr');
 Route::get('/quiz', [OcrController::class, 'indexQuizPt'])->name('quiz');
 Route::get('/en/onlineocr', [OcrController::class, 'indexEn'])->name('ocren');
-Route::get('/en/dashboard', [OcrController::class, 'indexDashboardEn'])->name('dashboardEn');
-Route::get('/dashboard', [OcrController::class, 'indexDashboardPt'])->name('dashboardPt');
+// /dashboard e /en/dashboard (menu Ferramentas) desativados por decisao do dono do site:
+// respondem 404. Os controladores e as views mantem-se para o caso de voltarem.
 
 // Sitemap: indice + sub-sitemaps paginados (cobre todas as paginas do site)
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');

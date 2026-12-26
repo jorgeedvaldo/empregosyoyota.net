@@ -85,7 +85,7 @@ class SitemapController extends Controller
         }
 
         // Paginas institucionais / ferramentas (mudam pouco)
-        $static = ['/about', '/terms', '/api-docs', '/onlineocr', '/en/onlineocr', '/quiz', '/dashboard', '/en/dashboard', '/biblioteca-de-documentos-legais'];
+        $static = ['/about', '/terms', '/api-docs', '/onlineocr', '/en/onlineocr', '/quiz', '/biblioteca-de-documentos-legais'];
         foreach ($static as $path) {
             $urls[] = ['loc' => url($path), 'lastmod' => $now, 'changefreq' => 'monthly', 'priority' => '0.4'];
         }
@@ -93,11 +93,11 @@ class SitemapController extends Controller
         // Versao em ingles das paginas traduzidas por inteiro (ver config/locales.php)
         $englishPrefix = config('locales.supported.en.prefix');
         $urls[] = ['loc' => url('/' . $englishPrefix), 'lastmod' => $now, 'changefreq' => 'daily', 'priority' => '0.9'];
-        foreach (array_merge($daily, ['/about']) as $path) {
+        foreach (array_merge($daily, ['/about', '/terms', '/api-docs']) as $path) {
             if ($path === '/vagas-de-emprego-em-angola') {
                 continue; // landings so existem em portugues
             }
-            $urls[] = ['loc' => url('/' . $englishPrefix . $path), 'lastmod' => $now, 'changefreq' => $path === '/about' ? 'monthly' : 'daily', 'priority' => $path === '/about' ? '0.3' : '0.7'];
+            $urls[] = ['loc' => url('/' . $englishPrefix . $path), 'lastmod' => $now, 'changefreq' => in_array($path, ['/about', '/terms', '/api-docs'], true) ? 'monthly' : 'daily', 'priority' => in_array($path, ['/about', '/terms', '/api-docs'], true) ? '0.3' : '0.7'];
         }
 
         // Landings SEO de vagas por pais/cidade
