@@ -11,12 +11,12 @@
             </div>
             <div>
                 <h5 class="fw-bold mb-1" style="color: #0f172a; line-height: 1.3;">
-                    Siga a Empregos Yoyota no
+                    {{ __('Siga a Empregos Yoyota no') }}
                     <span style="color:#4285F4;">G</span><span style="color:#EA4335;">o</span><span style="color:#FBBC05;">o</span><span style="color:#4285F4;">g</span><span style="color:#34A853;">l</span><span style="color:#EA4335;">e</span>
-                    Notícias
+                    {{ __('Notícias') }}
                 </h5>
                 <p class="mb-0 small" style="color: #64748b;">
-                    Receba as vagas e as notícias mais recentes diretamente no seu feed.
+                    {{ __('Receba as vagas e as notícias mais recentes diretamente no seu feed.') }}
                 </p>
             </div>
         </div>
@@ -24,8 +24,8 @@
            target="_blank" rel="noopener"
            class="btn w-100 fw-bold d-flex align-items-center justify-content-center gap-2"
            style="background: #4285F4; color: #ffffff; border-radius: 50px; padding: 0.75rem 1.5rem;"
-           aria-label="Seguir a Empregos Yoyota no Google Notícias">
-            Seguir <i class="bi bi-arrow-right" aria-hidden="true"></i>
+           aria-label="{{ __('Seguir a Empregos Yoyota no Google Notícias') }}">
+            {{ __('Seguir') }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
     </div>
 </div>

@@ -1,16 +1,16 @@
 @extends('template.app')
-@section('title', 'Categorias')
-@section('description', 'É uma plataforma que reúne oportunidades de emprego no solo angolano, tendo como fonte principal o "Jornal de Angola", criada aos 5 de Dezembro de 2018, a Empregos Yoyota tem ajudado muita gente a encontrar empregos no solo angolano')
-@section('canonical_link', url('/categories/'. $category['id']))
+@section('title', __('Categorias'))
+@section('description', __('É uma plataforma que reúne oportunidades de emprego no solo angolano, tendo como fonte principal o "Jornal de Angola", criada aos 5 de Dezembro de 2018, a Empregos Yoyota tem ajudado muita gente a encontrar empregos no solo angolano'))
+@section('canonical_link', lurl('/categories/'. $category['id']))
 @section('content')
 <div class="container">
     <div class="row mt-5">
         <div class="col-md-3 p-0 mb-3">
 			<div class="nav flex-column nav-pills p-3 m-0 bg-white border">
-                <p class="text-muted">Filtrar</p>
-                <a href="{{ url('/empregos') }}" class = "nav-link">Todos</a>
+                <p class="text-muted">{{ __('Filtrar') }}</p>
+                <a href="{{ lurl('/empregos') }}" class = "nav-link">{{ __('Todos') }}</a>
 				@foreach($categories as $item)
-                    <a href="{{ url('/categories/' . $item['id']) }}" class = "nav-link">{{ $item['name'] }}</a>
+                    <a href="{{ lurl('/categories/' . $item['id']) }}" class = "nav-link">{{ $item['name'] }}</a>
                 @endforeach
     		</div>
         </div>
@@ -19,7 +19,7 @@
             <div class="job-list">
                 @foreach($categoryJobs as $job)
 
-                    <a href="{{ url('/empregos/' . $job['slug']) }}" class="job-card-item">
+                    <a href="{{ lurl('/empregos/' . $job['slug']) }}" class="job-card-item">
                         <div class="job-card-icon">
                             <i class="bi bi-briefcase"></i>
                         </div>

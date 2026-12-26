@@ -1,7 +1,7 @@
 @extends('template.app')
-@section('title', 'Sobre')
-@section('description', 'É uma plataforma que reúne oportunidades de emprego em Angola, Brasil, Moçambique e Portugal, tendo como fonte principal o "Jornal de Angola" para as vagas angolanas, criada aos 5 de Dezembro de 2018, a Empregos Yoyota tem ajudado muita gente a encontrar emprego nestes países')
-@section('canonical_link', url('/about'))
+@section('title', __('Sobre'))
+@section('description', __('É uma plataforma que reúne oportunidades de emprego em Angola, Brasil, Moçambique e Portugal, tendo como fonte principal o "Jornal de Angola" para as vagas angolanas, criada aos 5 de Dezembro de 2018, a Empregos Yoyota tem ajudado muita gente a encontrar emprego nestes países'))
+@section('canonical_link', lurl('/about'))
 @section('content')
 <style>
     /* ==========================================================================
@@ -317,11 +317,11 @@
         <div class="row align-items-center">
             <div class="col-lg-8 mx-auto text-center">
                 <h1 class="hero-title">
-                    Sobre a <span class="highlight">Plataforma</span>
+                    {!! __('Sobre a <span class="highlight">Plataforma</span>') !!}
                 </h1>
                 
                 <p class="hero-subtitle mx-auto">
-                    Conheça a história, missão e equipe por trás da plataforma líder em recrutamento e seleção em Angola.
+                    {{ __('Conheça a história, missão e equipe por trás da plataforma líder em recrutamento e seleção em Angola.') }}
                 </p>
             </div>
         </div>
@@ -333,16 +333,16 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-8 mx-auto">
-                <h2 class="section-title">O que é a Empregos Yoyota?</h2>
+                <h2 class="section-title">{{ __('O que é a Empregos Yoyota?') }}</h2>
                 <div class="platform-content">
                     <p>
-                        É uma plataforma que reúne oportunidades de emprego em Angola, Brasil, Moçambique e Portugal, tendo como fonte principal o "Jornal de Angola" para as vagas angolanas. A Empregos Yoyota tem ajudado muita gente a encontrar emprego nestes países.
+                        {{ __('É uma plataforma que reúne oportunidades de emprego em Angola, Brasil, Moçambique e Portugal, tendo como fonte principal o "Jornal de Angola" para as vagas angolanas. A Empregos Yoyota tem ajudado muita gente a encontrar emprego nestes países.') }}
                     </p>
                 </div>
                 
                 <div class="platform-highlight">
-                    <p class="platform-date">Criada aos 5 de Dezembro de 2018</p>
-                    <p class="mb-0">Desde então, temos sido uma ponte confiável entre candidatos e empregadores, facilitando milhares de conexões profissionais em Angola.</p>
+                    <p class="platform-date">{{ __('Criada aos 5 de Dezembro de 2018') }}</p>
+                    <p class="mb-0">{{ __('Desde então, temos sido uma ponte confiável entre candidatos e empregadores, facilitando milhares de conexões profissionais em Angola.') }}</p>
                 </div>
             </div>
         </div>
@@ -352,16 +352,16 @@
 <!-- Services Section -->
 <section class="services-section">
     <div class="container">
-        <h2 class="section-title">Nossos Serviços</h2>
+        <h2 class="section-title">{{ __('Nossos Serviços') }}</h2>
         <div class="row">
             <div class="col-lg-4 mb-4">
                 <div class="service-card">
                     <div class="service-icon">
                         <i class="bi bi-cursor-fill"></i>
                     </div>
-                    <h3 class="service-title">Faça sua candidatura num clique</h3>
+                    <h3 class="service-title">{{ __('Faça sua candidatura num clique') }}</h3>
                     <p class="service-description">
-                        Neste portal, além de você encontrar informações sobre vagas de emprego, também é possível candidatar-se às vagas via e-mail. Com um clique nós enviamos a sua candidatura ao e-mail do empregador.
+                        {{ __('Neste portal, além de você encontrar informações sobre vagas de emprego, também é possível candidatar-se às vagas via e-mail. Com um clique nós enviamos a sua candidatura ao e-mail do empregador.') }}
                     </p>
                 </div>
             </div>
@@ -371,9 +371,9 @@
                     <div class="service-icon">
                         <i class="bi bi-file-earmark-text"></i>
                     </div>
-                    <h3 class="service-title">Peça-nos um currículo moderno</h3>
+                    <h3 class="service-title">{{ __('Peça-nos um currículo moderno') }}</h3>
                     <p class="service-description">
-                        Sabemos a importância de ter um currículo moderno e atualizado, nós ajudamos você a ter um currículo que se destaque dos demais candidatos, e assim, tendo muita chance para ser escolhido/a na vaga.
+                        {{ __('Sabemos a importância de ter um currículo moderno e atualizado, nós ajudamos você a ter um currículo que se destaque dos demais candidatos, e assim, tendo muita chance para ser escolhido/a na vaga.') }}
                     </p>
                 </div>
             </div>
@@ -383,9 +383,9 @@
                     <div class="service-icon">
                         <i class="bi bi-megaphone"></i>
                     </div>
-                    <h3 class="service-title">Publicite aqui o seu negócio ou serviço</h3>
+                    <h3 class="service-title">{{ __('Publicite aqui o seu negócio ou serviço') }}</h3>
                     <p class="service-description">
-                        Nós também ajudamos a divulgar o seu negócio ou serviço na nossa plataforma, fale connosco! Chegue a mais pessoas e expanda o seu negócio através da nossa rede.
+                        {{ __('Nós também ajudamos a divulgar o seu negócio ou serviço na nossa plataforma, fale connosco! Chegue a mais pessoas e expanda o seu negócio através da nossa rede.') }}
                     </p>
                 </div>
             </div>
@@ -396,9 +396,9 @@
 <!-- Team Section -->
 <section class="team-section">
     <div class="container">
-        <h2 class="section-title">Nossa Equipe</h2>
+        <h2 class="section-title">{{ __('Nossa Equipe') }}</h2>
         <p class="section-subtitle">
-            Conheça as pessoas por trás do Empregos Yoyota, dedicadas a transformar o mercado de trabalho em Angola.
+            {{ __('Conheça as pessoas por trás do Empregos Yoyota, dedicadas a transformar o mercado de trabalho em Angola.') }}
         </p>
         
         <div class="team-grid">
@@ -408,9 +408,9 @@
                     <i class="bi bi-person-circle"></i>
                 </div>
                 <h3 class="team-name">Edivaldo Jorge</h3>
-                <p class="team-role">CEO & Fundador</p>
+                <p class="team-role">{{ __('CEO & Fundador') }}</p>
                 <p class="team-description">
-                    Visionário e empreendedor, Edivaldo lidera a estratégia e visão do Empregos Yoyota. Com vasta experiência em tecnologia e recursos humanos, ele é responsável por guiar a empresa rumo ao futuro do recrutamento em Angola.
+                    {{ __('Visionário e empreendedor, Edivaldo lidera a estratégia e visão do Empregos Yoyota. Com vasta experiência em tecnologia e recursos humanos, ele é responsável por guiar a empresa rumo ao futuro do recrutamento em Angola.') }}
                 </p>
                 <div class="team-social">
                     <a href="http://linkedin.com/in/jorgeedvaldo"><i class="bi bi-linkedin"></i></a>
@@ -425,9 +425,9 @@
                     <i class="bi bi-person-circle"></i>
                 </div>
                 <h3 class="team-name">Gelson Somano</h3>
-                <p class="team-role">Gestor de Conteúdos</p>
+                <p class="team-role">{{ __('Gestor de Conteúdos') }}</p>
                 <p class="team-description">
-                    Especialista em comunicação e marketing digital, Gelson é responsável por toda a estratégia de conteúdo da plataforma. Ele garante que as informações sejam relevantes, atualizadas e úteis para nossa comunidade de usuários.
+                    {{ __('Especialista em comunicação e marketing digital, Gelson é responsável por toda a estratégia de conteúdo da plataforma. Ele garante que as informações sejam relevantes, atualizadas e úteis para nossa comunidade de usuários.') }}
                 </p>
                 <div class="team-social">
                     <a href="https://www.linkedin.com/in/gelson-somano-44a130293/"><i class="bi bi-linkedin"></i></a>
@@ -440,9 +440,9 @@
 <!-- Parceiros -->
 <section class="partners-section">
     <div class="container">
-        <h2 class="section-title">Nossos Parceiros</h2>
+        <h2 class="section-title">{{ __('Nossos Parceiros') }}</h2>
         <p class="section-subtitle">
-            Empresas que trabalham lado a lado com a Empregos Yoyota para levar mais oportunidades até si.
+            {{ __('Empresas que trabalham lado a lado com a Empregos Yoyota para levar mais oportunidades até si.') }}
         </p>
 
         <div class="partners-grid">
@@ -464,9 +464,9 @@
 <section class="mission-section">
     <div class="container">
         <div class="mission-content">
-            <h2 class="mission-title">Nossa Missão</h2>
+            <h2 class="mission-title">{{ __('Nossa Missão') }}</h2>
             <p class="mission-text">
-                Democratizar o acesso ao emprego em Angola, conectando talentos às melhores oportunidades através de uma plataforma inovadora, eficiente e acessível. Desde 2018, trabalhamos para que cada pessoa tenha a chance de encontrar o emprego dos seus sonhos.
+                {{ __('Democratizar o acesso ao emprego em Angola, conectando talentos às melhores oportunidades através de uma plataforma inovadora, eficiente e acessível. Desde 2018, trabalhamos para que cada pessoa tenha a chance de encontrar o emprego dos seus sonhos.') }}
             </p>
         </div>
     </div>

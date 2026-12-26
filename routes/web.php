@@ -34,8 +34,47 @@ Route::get('/articles/novo-portal-de-recrutamento-da-policia-nacional-de-angola-
     return redirect('/articles/policia-nacional-de-angola-desmente-boatos-de-concurso-publico');
 });
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/about', [AboutController::class, 'index'])->name('about');
+/*
+|--------------------------------------------------------------------------
+| Paginas com versao em portugues e em ingles
+|--------------------------------------------------------------------------
+|
+| O mesmo conjunto de rotas e registado duas vezes: sem prefixo (portugues,
+| nomes originais) e com o prefixo /en (ingles, nomes "en.*"). A lingua
+| vem do URL — ver App\Http\Middleware\SetLocale — por isso nao ha sessao
+| nem cookie e cada versao tem o seu proprio endereco para os motores de
+| pesquisa. As paginas que ainda so existem em portugues estao fora deste
+| bloco; a lista das traduzidas esta em config/locales.php.
+|
+*/
+$translatedRoutes = function () {
+    Route::get('/', [HomeController::class, 'index'])->name('home');
+    Route::get('/about', [AboutController::class, 'index'])->name('about');
+
+    Route::get('/categories/{id}', [JobController::class, 'getByCategoryId'])
+        ->where('id', '[0-9]+');
+
+    Route::get('/empregos', [JobController::class, 'index'])->name('jobs.index');
+    Route::get('/empregos/{slug}', [JobController::class, 'getBySlug'])->name('jobs.show');
+
+    Route::get('/{country}/empregos', [JobController::class, 'getByCountry'])
+        ->whereIn('country', ['ao', 'br', 'mz', 'int', 'pt'])
+        ->name('jobs.country');
+
+    Route::get('/pesquisar', [JobController::class, 'search'])->name('search');
+
+    Route::get('/articles', [ArticleController::class, 'index']);
+    Route::get('/articles/{id}', [ArticleController::class, 'getById'])
+        ->where('id', '[0-9]+');
+    Route::get('/articles/{slug}', [ArticleController::class, 'getBySlug']);
+
+    Route::get('/modelos-de-curriculos', [CurriculoController::class, 'index']);
+    Route::get('/modelos-de-curriculos/{slug}', [CurriculoController::class, 'getBySlug']);
+};
+
+Route::group([], $translatedRoutes);
+Route::prefix('en')->name('en.')->group($translatedRoutes);
+
 Route::get('/terms', [TermController::class, 'index'])->name('terms');
 Route::get('/api-docs', [ApiDocController::class, 'index'])->name('api.docs');
 Route::get('/vagas-de-emprego-em-angola', [JobController::class, 'vagasAngola'])->name('vagas.angola');
@@ -47,31 +86,9 @@ foreach ((array) config('landings') as $landingKey => $landingCfg) {
         ->name('landing.' . $landingKey);
 }
 
-Route::get('/categories/{id}', [JobController::class, 'getByCategoryId'])
-    ->where('id', '[0-9]+');
-
-Route::get('/empregos', [JobController::class, 'index'])->name('jobs.index');
-Route::get('/empregos/{slug}', [JobController::class, 'getBySlug'])->name('jobs.show');
-
-Route::get('/{country}/empregos', [JobController::class, 'getByCountry'])
-    ->whereIn('country', ['ao', 'br', 'mz', 'int', 'pt'])
-    ->name('jobs.country');
-
-
 Route::get('/jobs', [JobController::class, 'index']);
 Route::get('/jobs/{id}', [JobController::class, 'getById'])
     ->where('id', '[0-9]+');
-
-Route::get('/pesquisar', [JobController::class, 'search'])->name('search');
-
-Route::get('/articles', [ArticleController::class, 'index']);
-Route::get('/articles/{id}', [ArticleController::class, 'getById'])
-    ->where('id', '[0-9]+');
-Route::get('/articles/{slug}', [ArticleController::class, 'getBySlug']);
-//Route::get('/articles/{slug}/amp', [ArticleController::class, 'getBySlugAMP']);
-
-Route::get('/modelos-de-curriculos', [CurriculoController::class, 'index']);
-Route::get('/modelos-de-curriculos/{slug}', [CurriculoController::class, 'getBySlug']);
 
 Route::get('/biblioteca-de-documentos-legais', [DocumentLibraryController::class, 'index'])->name('documentos.legais');
 

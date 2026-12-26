@@ -76,7 +76,7 @@ class JobController extends Controller
 
         $categories = Category::getCachedAll();
 
-        $title = 'Vagas de Emprego ' . $this->getCountryName($country);
+        $title = __('Vagas de Emprego :country', ['country' => __($this->getCountryName($country))]);
 
         return view('jobs', compact('jobs', 'categories', 'country', 'title'));
     }
