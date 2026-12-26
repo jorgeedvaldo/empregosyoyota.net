@@ -240,7 +240,7 @@
                     <tr><td><code>description</code></td><td>HTML</td><td>Descrição completa da vaga (pode conter marcação HTML).</td></tr>
                     <tr><td><code>email_or_link</code></td><td>texto</td><td>E-mail ou link para candidatura.</td></tr>
                     <tr><td><code>photo</code></td><td>texto</td><td>Nome do ficheiro da imagem. URL completo: <code>{{ url('/storage') }}/&lt;photo&gt;</code></td></tr>
-                    <tr><td><code>country_id</code></td><td>inteiro</td><td>País da vaga (1 = Angola).</td></tr>
+                    <tr><td><code>country_id</code></td><td>inteiro</td><td>País da vaga: 1 = Angola, 2 = Brasil, 3 = Moçambique, 4 = Internacional / Remoto, 5 = Portugal.</td></tr>
                     <tr><td><code>created_at</code></td><td>data ISO 8601</td><td>Data de publicação.</td></tr>
                     <tr><td><code>updated_at</code></td><td>data ISO 8601</td><td>Data da última atualização.</td></tr>
                     <tr><td><code>categories</code></td><td>array</td><td>Lista de categorias associadas à vaga.</td></tr>

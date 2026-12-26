@@ -249,6 +249,18 @@
                         </div>
                     </a>
                 </div>
+                <div class="col-md-4 col-sm-6 mb-4">
+                    <a href="{{ url('/int/empregos') }}" class="text-decoration-none">
+                        <div class="card h-100 text-center shadow-sm border-0" style="border-radius: 12px; transition: transform .2s;">
+                            <div class="card-body py-4">
+                                <img src="{{ asset('assets/images/flags/int.svg') }}" alt="Globo terrestre" width="64" height="64" class="mb-3 rounded-circle" loading="lazy">
+                                <h3 class="card-title fw-bold mb-1 h5">Internacional / Remoto</h3>
+                                <p class="card-text text-muted small">Vagas internacionais e de trabalho remoto</p>
+                                <span class="btn btn-dark btn-sm mt-2">Ver vagas</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
