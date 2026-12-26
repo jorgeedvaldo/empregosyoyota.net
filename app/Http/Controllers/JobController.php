@@ -187,78 +187,36 @@ class JobController extends Controller
     }
 
     /**
-     * Quantos candidatos por relevancia (TNTSearch) sao trazidos antes
-     * de reordenar por relevancia + recencia. Maior = melhor qualidade
-     * de reordenacao, mas mais lento.
+     * Quantos ids o indice de texto (TNTSearch) devolve, no maximo, por
+     * pesquisa. O indice so decide SE uma vaga corresponde ao termo; a
+     * ordem e sempre a data (ver search()).
      */
-    const SEARCH_CANDIDATE_POOL = 300;
-
-    /** Peso da relevancia textual vs. da recencia no ranking combinado. */
-    const SEARCH_RELEVANCE_WEIGHT = 0.65;
-    const SEARCH_RECENCY_WEIGHT = 0.35;
-
-    /** Meia-vida (dias) do decaimento de recencia: com este valor, uma
-     *  vaga com este numero de dias tem metade do "peso" de recencia
-     *  de uma vaga publicada hoje. */
-    const SEARCH_RECENCY_HALFLIFE_DAYS = 60;
+    const SEARCH_MATCH_LIMIT = 1000;
 
     public function search(Request $request)
     {
         $query = trim((string) $request->input('query'));
         $location = trim((string) $request->input('location'));
         $perPage = 30;
-        $page = max(1, (int) $request->get('page', 1));
 
-        if ($query === '' && $location === '') {
-            // Sem termo nem localizacao: lista simples, mais recentes primeiro.
-            $jobs = Job::orderByRaw('id DESC')->paginate($perPage);
-        } elseif ($query === '') {
-            // So localizacao: filtro direto por provincia, sem passar pelo
-            // indice de texto (nao ha nada para o TNTSearch classificar).
-            $jobs = Job::where('province', 'LIKE', "%{$location}%")
-                ->orderByRaw('id DESC')
-                ->paginate($perPage);
-        } else {
-            // Traz um conjunto maior de candidatos ordenados por relevancia
-            // (titulo, empresa, provincia, descricao) via TNTSearch/Scout.
-            $candidates = Job::search($query)->take(self::SEARCH_CANDIDATE_POOL)->get()->values();
+        $jobs = Job::query();
 
-            // Com localizacao tambem preenchida, restringe aos candidatos
-            // cuja provincia bate com o texto indicado.
-            if ($location !== '') {
-                $candidates = $candidates->filter(function ($job) use ($location) {
-                    return stripos((string) $job->province, $location) !== false;
-                })->values();
-            }
-
-            // Reordena combinando relevancia + recencia, para que vagas
-            // antigas com match textual forte nao dominem sempre sobre
-            // vagas recentes igualmente relevantes.
-            $total = $candidates->count();
-            $now = now();
-
-            $ranked = $candidates
-                ->map(function ($job, $index) use ($total, $now) {
-                    $relevanceScore = $total > 1 ? 1 - ($index / ($total - 1)) : 1;
-                    $daysOld = max(0, $now->diffInDays($job->created_at));
-                    $recencyScore = exp(-$daysOld / self::SEARCH_RECENCY_HALFLIFE_DAYS);
-
-                    $job->searchScore = (self::SEARCH_RELEVANCE_WEIGHT * $relevanceScore)
-                        + (self::SEARCH_RECENCY_WEIGHT * $recencyScore);
-
-                    return $job;
-                })
-                ->sortByDesc('searchScore')
-                ->values();
-
-            $jobs = new LengthAwarePaginator(
-                $ranked->slice(($page - 1) * $perPage, $perPage)->values(),
-                $ranked->count(),
-                $perPage,
-                $page,
-                ['path' => $request->url(), 'query' => $request->query()]
-            );
+        if ($query !== '') {
+            // O indice de texto (titulo, empresa, provincia, descricao) so diz
+            // quais as vagas que correspondem ao termo; a relevancia nao
+            // conta para a ordem dos resultados.
+            $jobs->whereIn('id', Job::search($query)->take(self::SEARCH_MATCH_LIMIT)->keys());
         }
+
+        if ($location !== '') {
+            $jobs->where('province', 'LIKE', "%{$location}%");
+        }
+
+        // Sempre da vaga mais recente para a mais antiga.
+        $jobs = $jobs->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->paginate($perPage)
+            ->withQueryString();
 
         $categories = Category::getCachedAll();
 
