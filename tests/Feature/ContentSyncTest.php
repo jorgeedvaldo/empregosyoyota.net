@@ -89,13 +89,13 @@ class ContentSyncTest extends TestCase
 
     protected function criar(array $overrides = []): Job
     {
-        return Job::withoutSyncingToSearch(fn () => Job::create(array_merge([
+        return Job::create(array_merge([
             'title' => 'Vaga de Teste',
             'company' => 'Empresa',
             'province' => 'Luanda',
             'description' => 'Descricao',
             'email_or_link' => 'rh@empresa.ao',
-        ], $overrides)));
+        ], $overrides));
     }
 
     /** @test */

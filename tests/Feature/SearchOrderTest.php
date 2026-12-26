@@ -8,9 +8,8 @@ use Tests\Concerns\CreatesPublicSiteDatabase;
 use Tests\TestCase;
 
 /**
- * A pesquisa mostra sempre as vagas mais recentes primeiro, qualquer que seja
- * o motor (base de dados, por omissao, ou indice TNTSearch). A relevancia nao
- * altera a ordem.
+ * A pesquisa procura na base de dados e mostra sempre as vagas mais recentes
+ * primeiro. A relevancia nao altera a ordem.
  */
 class SearchOrderTest extends TestCase
 {
@@ -20,20 +19,12 @@ class SearchOrderTest extends TestCase
     {
         parent::setUp();
         $this->bootSiteDatabase();
-
-        // Motor de pesquisa em memoria (o indice TNTSearch nao existe nos testes).
-        config(['scout.driver' => 'collection']);
     }
 
     protected function tearDown(): void
     {
         $this->dropSiteDatabase();
         parent::tearDown();
-    }
-
-    public static function motores(): array
-    {
-        return ['base de dados' => ['database'], 'tntsearch' => ['tntsearch']];
     }
 
     protected function vaga(string $titulo, string $quando, string $provincia = 'Luanda', string $descricao = ''): Job
@@ -60,14 +51,9 @@ class SearchOrderTest extends TestCase
         return array_keys($posicoes);
     }
 
-    /**
-     * @test
-     * @dataProvider motores
-     */
-    public function os_resultados_vem_do_mais_recente_para_o_mais_antigo_e_nao_por_relevancia(string $motor): void
+    /** @test */
+    public function os_resultados_vem_do_mais_recente_para_o_mais_antigo_e_nao_por_relevancia(): void
     {
-        config(['search.driver' => $motor]);
-
         // O titulo mais antigo e o mais "relevante" (termo no titulo); o mais
         // recente so o tem na descricao. Mesmo assim o recente vem primeiro.
         $this->vaga('Analista Antigo', '2026-01-10 10:00:00');
@@ -80,14 +66,9 @@ class SearchOrderTest extends TestCase
         $this->assertSame(['Gestor Recente', 'Gestor Intermedio', 'Analista Antigo'], $ordem);
     }
 
-    /**
-     * @test
-     * @dataProvider motores
-     */
-    public function a_localizacao_filtra_e_a_ordem_continua_a_ser_a_data(string $motor): void
+    /** @test */
+    public function a_localizacao_filtra_e_a_ordem_continua_a_ser_a_data(): void
     {
-        config(['search.driver' => $motor]);
-
         $this->vaga('Analista A', '2026-03-01 10:00:00', 'Luanda');
         $this->vaga('Analista B', '2026-05-01 10:00:00', 'Benguela');
         $this->vaga('Analista C', '2026-09-01 10:00:00', 'Luanda');
@@ -100,14 +81,9 @@ class SearchOrderTest extends TestCase
         $this->assertSame(['Analista C', 'Analista A'], $ordem);
     }
 
-    /**
-     * @test
-     * @dataProvider motores
-     */
-    public function sem_termo_nem_localizacao_lista_tudo_do_mais_recente_para_o_mais_antigo(string $motor): void
+    /** @test */
+    public function sem_termo_nem_localizacao_lista_tudo_do_mais_recente_para_o_mais_antigo(): void
     {
-        config(['search.driver' => $motor]);
-
         $this->vaga('Vaga 1', '2026-02-01 10:00:00');
         $this->vaga('Vaga 2', '2026-08-01 10:00:00');
         $this->vaga('Vaga 3', '2026-04-01 10:00:00');
@@ -115,14 +91,9 @@ class SearchOrderTest extends TestCase
         $this->assertSame(['Vaga 2', 'Vaga 3', 'Vaga 1'], $this->ordem('/pesquisar', ['Vaga 1', 'Vaga 2', 'Vaga 3']));
     }
 
-    /**
-     * @test
-     * @dataProvider motores
-     */
-    public function pesquisa_sem_resultados_mostra_a_mensagem_e_pagina_o_resto(string $motor): void
+    /** @test */
+    public function pesquisa_sem_resultados_mostra_a_mensagem_e_pagina_o_resto(): void
     {
-        config(['search.driver' => $motor]);
-
         $this->vaga('Analista', '2026-02-01 10:00:00');
         $this->get('/pesquisar?query=zzzinexistente')->assertOk()->assertSee('Nenhuma vaga encontrada');
 
@@ -136,12 +107,8 @@ class SearchOrderTest extends TestCase
     }
 
     /** @test */
-    public function a_vaga_nova_aparece_mesmo_que_o_indice_de_texto_nao_a_conheca(): void
+    public function a_vaga_nova_aparece_logo_na_pesquisa(): void
     {
-        // Reproduz o problema real: o indice (TNTSearch) esta desatualizado e
-        // so conhece vagas antigas. Aqui o motor de texto nem devolve nada.
-        config(['scout.driver' => 'null']);
-
         $this->vaga('Vaga para Técnico de Instrumentos Offshore', '2023-12-19 10:00:00', 'Luanda', 'sistemas de bordo');
         $this->vaga('Recruta-se Técnico de Sistemas e Infraestrutura de TI', '2026-12-22 10:00:00', 'Luanda', 'Empresa em Angola');
 

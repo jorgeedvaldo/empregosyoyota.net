@@ -186,12 +186,6 @@ class JobController extends Controller
         }
     }
 
-    /**
-     * Quantos ids o indice de texto (TNTSearch) devolve, no maximo, por
-     * pesquisa quando SEARCH_DRIVER=tntsearch.
-     */
-    const SEARCH_MATCH_LIMIT = 1000;
-
     public function search(Request $request)
     {
         $query = trim((string) $request->input('query'));
@@ -203,12 +197,7 @@ class JobController extends Controller
         $jobs = Job::query()->select(['id', 'title', 'slug', 'company', 'province', 'created_at']);
 
         if ($query !== '') {
-            if (config('search.driver') === 'tntsearch') {
-                // O indice so diz quais correspondem; a ordem e a data.
-                $jobs->whereIn('id', Job::search($query)->take(self::SEARCH_MATCH_LIMIT)->keys());
-            } else {
-                $this->whereMatchesQuery($jobs, $query);
-            }
+            $this->whereMatchesQuery($jobs, $query);
         }
 
         if ($location !== '') {
