@@ -109,9 +109,6 @@
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ lurl('/articles') }}"><i class="bi bi-journal-text me-1" aria-hidden="true"></i>{{ __('Blog') }}</a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ lurl('/dashboard') }}"><i class="bi bi-tools me-1" aria-hidden="true"></i>{{ __('Ferramentas') }}</a>
-                            </li>
                             @include('partials.lang-switcher')
                         </ul>
                     </nav>
@@ -158,7 +155,6 @@
                                     <li><a href="{{ lurl('/about') }}">{{ __('Sobre') }}</a></li>
                                     <li><a href="{{ lurl('/empregos') }}">{{ __('Oportunidades') }}</a></li>
                                     <li><a href="{{ lurl('/articles') }}">{{ __('Blog') }}</a></li>
-                                    <li><a href="{{ lurl('/dashboard') }}">{{ __('Ferramentas') }}</a></li>
                                     <li><a href="https://www.procureaqui.net/" target="_blank" rel="noopener noreferrer">Procure Aqui</a></li>
                                 </ul>
                             </div>
@@ -238,8 +234,8 @@
 
                     <div class="footer-bottom">
                         <div class="footer-bottom-links">
-                            <a href="{{ url('/terms') }}">{{ __('Termos de Uso e Política de Privacidade') }}</a>
-                            <a href="{{ url('/api-docs') }}">{{ __('API para Programadores') }}</a>
+                            <a href="{{ lurl('/terms') }}">{{ __('Termos de Uso e Política de Privacidade') }}</a>
+                            <a href="{{ lurl('/api-docs') }}">{{ __('API para Programadores') }}</a>
                             <a href="#">{{ __('Cookies') }}</a>
                             <a href="#">{{ __('Suporte') }}</a>
                             <a href="#">{{ __('Contato') }}</a>

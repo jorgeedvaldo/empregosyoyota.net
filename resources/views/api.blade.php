@@ -1,8 +1,8 @@
 @extends('template.app')
 
-@section('title', 'Documentação da API')
-@section('description', 'Documentação pública da API da Empregos Yoyota: consulte vagas de emprego em Angola via endpoints REST com exemplos de requisições GET em cURL, JavaScript, PHP e Python.')
-@section('canonical_link', url('/api-docs'))
+@section('title', __('Documentação da API'))
+@section('description', __('Documentação pública da API da Empregos Yoyota: consulte vagas de emprego em Angola via endpoints REST com exemplos de requisições GET em cURL, JavaScript, PHP e Python.'))
+@section('canonical_link', lurl('/api-docs'))
 
 @section('head-scripts')
 <style>
@@ -55,11 +55,7 @@
             </svg>
             API Empregos Yoyota
         </h1>
-        <p class="lead mb-0" style="color: rgba(255,255,255,0.85); max-width: 720px; margin: 0 auto;">
-            Aceda às vagas de emprego publicadas na Empregos Yoyota de forma gratuita,
-            através de uma API REST simples que devolve JSON. Ideal para integrar vagas
-            no seu site, aplicativo ou bot.
-        </p>
+        <p class="lead mb-0" style="color: rgba(255,255,255,0.85); max-width: 720px; margin: 0 auto;">{{ __('Aceda às vagas de emprego publicadas na Empregos Yoyota de forma gratuita, através de uma API REST simples que devolve JSON. Ideal para integrar vagas no seu site, aplicativo ou bot.') }}</p>
     </div>
 </section>
 
@@ -68,13 +64,8 @@
         <div class="col-lg-9">
 
             <!-- Visão geral -->
-            <h2 id="visao-geral">Visão geral</h2>
-            <p>
-                A API é pública e <strong>somente leitura</strong> para os endpoints abaixo —
-                não é necessária autenticação nem chave de acesso para consultar vagas.
-                Todas as respostas são devolvidas em formato <code>application/json</code>
-                e seguem sempre a mesma estrutura (envelope):
-            </p>
+            <h2 id="visao-geral">{{ __('Visão geral') }}</h2>
+            <p>{!! __('A API é pública e <strong>somente leitura</strong> para os endpoints abaixo — não é necessária autenticação nem chave de acesso para consultar vagas. Todas as respostas são devolvidas em formato <code>application/json</code> e seguem sempre a mesma estrutura (envelope):') !!}</p>
 <pre><code>{
   "message": "Operation performed successfully.",
   "data": { ... },
@@ -82,9 +73,9 @@
 }</code></pre>
 
             <ul>
-                <li><code>message</code> — estado da operação.</li>
-                <li><code>data</code> — o conteúdo pedido (objeto paginado na listagem; array no detalhe).</li>
-                <li><code>license</code> — informação de autoria. Agradecemos que mantenha a atribuição ao reutilizar os dados.</li>
+                <li>{!! __('<code>message</code> — estado da operação.') !!}</li>
+                <li>{!! __('<code>data</code> — o conteúdo pedido (objeto paginado na listagem; array no detalhe).') !!}</li>
+                <li>{!! __('<code>license</code> — informação de autoria. Agradecemos que mantenha a atribuição ao reutilizar os dados.') !!}</li>
             </ul>
 
             <p class="mt-3">
@@ -93,36 +84,33 @@
             </p>
 
             <!-- Endpoint 1 -->
-            <h2 id="listar-vagas">1. Listar vagas</h2>
+            <h2 id="listar-vagas">{{ __('1. Listar vagas') }}</h2>
             <p>
                 <span class="badge bg-success endpoint-badge">GET</span>
                 <span class="endpoint-url">{{ url('/api/jobs') }}</span>
             </p>
-            <p>
-                Devolve as vagas de emprego de <strong>Angola</strong>, ordenadas da mais
-                recente para a mais antiga, <strong>paginadas em 50 por página</strong>.
-            </p>
+            <p>{!! __('Devolve as vagas de emprego de <strong>Angola</strong>, ordenadas da mais recente para a mais antiga, <strong>paginadas em 50 por página</strong>.') !!}</p>
 
-            <h5 class="mt-4">Parâmetros de query</h5>
+            <h5 class="mt-4">{{ __('Parâmetros de query') }}</h5>
             <table class="table table-bordered table-sm">
                 <thead class="table-light">
-                    <tr><th>Parâmetro</th><th>Tipo</th><th>Obrigatório</th><th>Descrição</th></tr>
+                    <tr><th>{{ __('Parâmetro') }}</th><th>{{ __('Tipo') }}</th><th>{{ __('Obrigatório') }}</th><th>{{ __('Descrição') }}</th></tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td><code>page</code></td>
-                        <td>inteiro</td>
-                        <td>Não</td>
-                        <td>Número da página a obter. Por omissão é <code>1</code>. Ex.: <code>?page=2</code>.</td>
+                        <td>{{ __('inteiro') }}</td>
+                        <td>{{ __('Não') }}</td>
+                        <td>{!! __('Número da página a obter. Por omissão é <code>1</code>. Ex.: <code>?page=2</code>.') !!}</td>
                     </tr>
                 </tbody>
             </table>
 
-            <h5 class="mt-4">Exemplo de requisição</h5>
+            <h5 class="mt-4">{{ __('Exemplo de requisição') }}</h5>
 <pre><code>curl -s "https://empregosyoyota.net/api/jobs?page=1" \
   -H "Accept: application/json"</code></pre>
 
-            <h5 class="mt-4">Exemplo de resposta</h5>
+            <h5 class="mt-4">{{ __('Exemplo de resposta') }}</h5>
 <pre><code>{
   "message": "Operation performed successfully.",
   "data": {
@@ -161,44 +149,36 @@
   },
   "license": "This API was developed by Edivaldo Jorge (https://github.com/jorgeedvaldo)"
 }</code></pre>
-            <p class="text-muted small">
-                Nota: o objeto <code>data</code> é um paginador padrão do Laravel. Use os campos
-                <code>next_page_url</code>, <code>last_page</code> e <code>total</code> para
-                percorrer todas as páginas.
-            </p>
+            <p class="text-muted small">{!! __('Nota: o objeto <code>data</code> é um paginador padrão do Laravel. Use os campos <code>next_page_url</code>, <code>last_page</code> e <code>total</code> para percorrer todas as páginas.') !!}</p>
 
             <!-- Endpoint 2 -->
-            <h2 id="obter-vaga">2. Obter uma vaga por ID</h2>
+            <h2 id="obter-vaga">{{ __('2. Obter uma vaga por ID') }}</h2>
             <p>
                 <span class="badge bg-success endpoint-badge">GET</span>
                 <span class="endpoint-url">{{ url('/api/jobs/{id}') }}</span>
             </p>
-            <p>
-                Devolve os dados de uma única vaga, incluindo as suas categorias.
-                Substitua <code>{id}</code> pelo identificador numérico da vaga
-                (campo <code>id</code> devolvido na listagem).
-            </p>
+            <p>{!! __('Devolve os dados de uma única vaga, incluindo as suas categorias. Substitua <code>{id}</code> pelo identificador numérico da vaga (campo <code>id</code> devolvido na listagem).') !!}</p>
 
-            <h5 class="mt-4">Parâmetros de caminho</h5>
+            <h5 class="mt-4">{{ __('Parâmetros de caminho') }}</h5>
             <table class="table table-bordered table-sm">
                 <thead class="table-light">
-                    <tr><th>Parâmetro</th><th>Tipo</th><th>Obrigatório</th><th>Descrição</th></tr>
+                    <tr><th>{{ __('Parâmetro') }}</th><th>{{ __('Tipo') }}</th><th>{{ __('Obrigatório') }}</th><th>{{ __('Descrição') }}</th></tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td><code>id</code></td>
-                        <td>inteiro</td>
-                        <td>Sim</td>
-                        <td>ID da vaga a consultar.</td>
+                        <td>{{ __('inteiro') }}</td>
+                        <td>{{ __('Sim') }}</td>
+                        <td>{{ __('ID da vaga a consultar.') }}</td>
                     </tr>
                 </tbody>
             </table>
 
-            <h5 class="mt-4">Exemplo de requisição</h5>
+            <h5 class="mt-4">{{ __('Exemplo de requisição') }}</h5>
 <pre><code>curl -s "https://empregosyoyota.net/api/jobs/1234" \
   -H "Accept: application/json"</code></pre>
 
-            <h5 class="mt-4">Exemplo de resposta</h5>
+            <h5 class="mt-4">{{ __('Exemplo de resposta') }}</h5>
 <pre><code>{
   "message": "Operation performed successfully.",
   "data": [
@@ -221,34 +201,32 @@
   ],
   "license": "This API was developed by Edivaldo Jorge (https://github.com/jorgeedvaldo)"
 }</code></pre>
-            <p class="text-muted small">
-                Se o ID não existir, <code>data</code> será um array vazio <code>[]</code>.
-            </p>
+            <p class="text-muted small">{!! __('Se o ID não existir, <code>data</code> será um array vazio <code>[]</code>.') !!}</p>
 
             <!-- Campos -->
-            <h2 id="campos">Campos de uma vaga</h2>
+            <h2 id="campos">{{ __('Campos de uma vaga') }}</h2>
             <table class="table table-bordered table-sm">
                 <thead class="table-light">
-                    <tr><th>Campo</th><th>Tipo</th><th>Descrição</th></tr>
+                    <tr><th>{{ __('Campo') }}</th><th>{{ __('Tipo') }}</th><th>{{ __('Descrição') }}</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td><code>id</code></td><td>inteiro</td><td>Identificador único da vaga.</td></tr>
-                    <tr><td><code>title</code></td><td>texto</td><td>Título da vaga.</td></tr>
-                    <tr><td><code>slug</code></td><td>texto</td><td>Identificador amigável usado nos links do site.</td></tr>
-                    <tr><td><code>company</code></td><td>texto</td><td>Nome da empresa.</td></tr>
-                    <tr><td><code>province</code></td><td>texto</td><td>Província / localização.</td></tr>
-                    <tr><td><code>description</code></td><td>HTML</td><td>Descrição completa da vaga (pode conter marcação HTML).</td></tr>
-                    <tr><td><code>email_or_link</code></td><td>texto</td><td>E-mail ou link para candidatura.</td></tr>
-                    <tr><td><code>photo</code></td><td>texto</td><td>Nome do ficheiro da imagem. URL completo: <code>{{ url('/storage') }}/&lt;photo&gt;</code></td></tr>
-                    <tr><td><code>country_id</code></td><td>inteiro</td><td>País da vaga: 1 = Angola, 2 = Brasil, 3 = Moçambique, 4 = Internacional / Remoto, 5 = Portugal.</td></tr>
-                    <tr><td><code>created_at</code></td><td>data ISO 8601</td><td>Data de publicação.</td></tr>
-                    <tr><td><code>updated_at</code></td><td>data ISO 8601</td><td>Data da última atualização.</td></tr>
-                    <tr><td><code>categories</code></td><td>array</td><td>Lista de categorias associadas à vaga.</td></tr>
+                    <tr><td><code>id</code></td><td>{{ __('inteiro') }}</td><td>{{ __('Identificador único da vaga.') }}</td></tr>
+                    <tr><td><code>title</code></td><td>{{ __('texto') }}</td><td>{{ __('Título da vaga.') }}</td></tr>
+                    <tr><td><code>slug</code></td><td>{{ __('texto') }}</td><td>{{ __('Identificador amigável usado nos links do site.') }}</td></tr>
+                    <tr><td><code>company</code></td><td>{{ __('texto') }}</td><td>{{ __('Nome da empresa.') }}</td></tr>
+                    <tr><td><code>province</code></td><td>{{ __('texto') }}</td><td>{{ __('Província / localização.') }}</td></tr>
+                    <tr><td><code>description</code></td><td>HTML</td><td>{{ __('Descrição completa da vaga (pode conter marcação HTML).') }}</td></tr>
+                    <tr><td><code>email_or_link</code></td><td>{{ __('texto') }}</td><td>{{ __('E-mail ou link para candidatura.') }}</td></tr>
+                    <tr><td><code>photo</code></td><td>{{ __('texto') }}</td><td>{{ __('Nome do ficheiro da imagem. URL completo:') }} <code>{{ url('/storage') }}/&lt;photo&gt;</code></td></tr>
+                    <tr><td><code>country_id</code></td><td>{{ __('inteiro') }}</td><td>{{ __('País da vaga: 1 = Angola, 2 = Brasil, 3 = Moçambique, 4 = Internacional / Remoto, 5 = Portugal.') }}</td></tr>
+                    <tr><td><code>created_at</code></td><td>{{ __('data ISO 8601') }}</td><td>{{ __('Data de publicação.') }}</td></tr>
+                    <tr><td><code>updated_at</code></td><td>{{ __('data ISO 8601') }}</td><td>{{ __('Data da última atualização.') }}</td></tr>
+                    <tr><td><code>categories</code></td><td>array</td><td>{{ __('Lista de categorias associadas à vaga.') }}</td></tr>
                 </tbody>
             </table>
 
             <!-- Exemplos de código -->
-            <h2 id="exemplos">Exemplos de consumo</h2>
+            <h2 id="exemplos">{{ __('Exemplos de consumo') }}</h2>
 
             <h5 class="mt-4"><i class="bi bi-search me-1"></i> JavaScript (fetch)</h5>
 @verbatim
@@ -286,22 +264,22 @@ for job in result['data']['data']:
     print(job['title'], '-', job['company'])</code></pre>
 @endverbatim
 
-            <h5 class="mt-4"><i class="bi bi-search me-1"></i> Obter uma vaga específica (cURL)</h5>
+            <h5 class="mt-4"><i class="bi bi-search me-1"></i> {{ __('Obter uma vaga específica (cURL)') }}</h5>
 <pre><code>curl -s "https://empregosyoyota.net/api/jobs/1234" -H "Accept: application/json"</code></pre>
 
             <!-- Boas práticas -->
-            <h2 id="boas-praticas">Boas práticas e termos de uso</h2>
+            <h2 id="boas-praticas">{{ __('Boas práticas e termos de uso') }}</h2>
             <ul>
-                <li>Os dados são fornecidos <strong>gratuitamente</strong> para uso lícito.</li>
-                <li>Mantenha a atribuição presente no campo <code>license</code> e, sempre que possível, indique a Empregos Yoyota como fonte.</li>
-                <li>Faça uso responsável: evite pedidos excessivos. Recomenda-se aplicar cache do lado do cliente, já que as vagas são atualizadas periodicamente.</li>
-                <li>O conteúdo de <code>description</code> pode incluir HTML — sanitize-o antes de o apresentar.</li>
+                <li>{!! __('Os dados são fornecidos <strong>gratuitamente</strong> para uso lícito.') !!}</li>
+                <li>{!! __('Mantenha a atribuição presente no campo <code>license</code> e, sempre que possível, indique a Empregos Yoyota como fonte.') !!}</li>
+                <li>{{ __('Faça uso responsável: evite pedidos excessivos. Recomenda-se aplicar cache do lado do cliente, já que as vagas são atualizadas periodicamente.') }}</li>
+                <li>{!! __('O conteúdo de <code>description</code> pode incluir HTML — sanitize-o antes de o apresentar.') !!}</li>
             </ul>
 
             <div class="card border-0 shadow-sm my-4" style="border-radius: 12px;">
                 <div class="card-body p-4 text-center">
-                    <h5 class="fw-bold mb-2">Dúvidas ou precisa de mais endpoints?</h5>
-                    <p class="text-muted mb-3">Entre em contacto e teremos todo o gosto em ajudar.</p>
+                    <h5 class="fw-bold mb-2">{{ __('Dúvidas ou precisa de mais endpoints?') }}</h5>
+                    <p class="text-muted mb-3">{{ __('Entre em contacto e teremos todo o gosto em ajudar.') }}</p>
                     <a href="mailto:geral@empregosyoyota.net" class="btn btn-dark">
                         <i class="bi bi-envelope me-1"></i> geral@empregosyoyota.net
                     </a>
@@ -314,14 +292,14 @@ for job in result['data']['data']:
         <div class="col-lg-3">
             <div class="toc sticky-top" style="top: 90px;">
                 <div class="card border-0 shadow-sm" style="border-radius: 12px;">
-                    <div class="card-header bg-white fw-bold">Nesta página</div>
+                    <div class="card-header bg-white fw-bold">{{ __('Nesta página') }}</div>
                     <div class="list-group list-group-flush">
-                        <a href="#visao-geral" class="list-group-item list-group-item-action">Visão geral</a>
-                        <a href="#listar-vagas" class="list-group-item list-group-item-action">1. Listar vagas</a>
-                        <a href="#obter-vaga" class="list-group-item list-group-item-action">2. Obter vaga por ID</a>
-                        <a href="#campos" class="list-group-item list-group-item-action">Campos de uma vaga</a>
-                        <a href="#exemplos" class="list-group-item list-group-item-action">Exemplos de consumo</a>
-                        <a href="#boas-praticas" class="list-group-item list-group-item-action">Boas práticas</a>
+                        <a href="#visao-geral" class="list-group-item list-group-item-action">{{ __('Visão geral') }}</a>
+                        <a href="#listar-vagas" class="list-group-item list-group-item-action">{{ __('1. Listar vagas') }}</a>
+                        <a href="#obter-vaga" class="list-group-item list-group-item-action">{{ __('2. Obter vaga por ID') }}</a>
+                        <a href="#campos" class="list-group-item list-group-item-action">{{ __('Campos de uma vaga') }}</a>
+                        <a href="#exemplos" class="list-group-item list-group-item-action">{{ __('Exemplos de consumo') }}</a>
+                        <a href="#boas-praticas" class="list-group-item list-group-item-action">{{ __('Boas práticas') }}</a>
                     </div>
                 </div>
             </div>
