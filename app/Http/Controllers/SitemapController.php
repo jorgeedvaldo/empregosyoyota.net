@@ -90,6 +90,16 @@ class SitemapController extends Controller
             $urls[] = ['loc' => url($path), 'lastmod' => $now, 'changefreq' => 'monthly', 'priority' => '0.4'];
         }
 
+        // Versao em ingles das paginas traduzidas por inteiro (ver config/locales.php)
+        $englishPrefix = config('locales.supported.en.prefix');
+        $urls[] = ['loc' => url('/' . $englishPrefix), 'lastmod' => $now, 'changefreq' => 'daily', 'priority' => '0.9'];
+        foreach (array_merge($daily, ['/about']) as $path) {
+            if ($path === '/vagas-de-emprego-em-angola') {
+                continue; // landings so existem em portugues
+            }
+            $urls[] = ['loc' => url('/' . $englishPrefix . $path), 'lastmod' => $now, 'changefreq' => $path === '/about' ? 'monthly' : 'daily', 'priority' => $path === '/about' ? '0.3' : '0.7'];
+        }
+
         // Landings SEO de vagas por pais/cidade
         foreach (config('landings') as $cfg) {
             $urls[] = ['loc' => url($cfg['slug']), 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.7'];

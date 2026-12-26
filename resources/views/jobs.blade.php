@@ -1,7 +1,11 @@
 @extends('template.app')
-@section('title', $title ?? 'Vagas de Emprego')
-@section('description', 'É uma plataforma que reúne vagas de emprego em Angola, tendo como fonte principal o "Jornal de Angola", criada aos 5 de Dezembro de 2018, a Empregos Yoyota tem ajudado muita gente a encontrar empregos no solo angolano')
-@section('canonical_link', url('/empregos'))
+@section('title', $title ?? __('Vagas de Emprego'))
+@section('description', __('É uma plataforma que reúne vagas de emprego em Angola, tendo como fonte principal o "Jornal de Angola", criada aos 5 de Dezembro de 2018, a Empregos Yoyota tem ajudado muita gente a encontrar empregos no solo angolano'))
+@section('canonical_link', lurl('/empregos'))
+{{-- Listagens por pais tem canonical /empregos: so a listagem geral anuncia versoes de idioma. --}}
+@if (isset($country))
+@section('no_hreflang', '1')
+@endif
 @section('head-scripts')
 <script type="application/ld+json" class="yoast-schema-graph">
 {
@@ -20,7 +24,7 @@
       "breadcrumb": {
         "@id": "https://empregosyoyota.net/empregos/#breadcrumb"
       },
-      "inLanguage": "pt-AO",
+      "inLanguage": "{{ \App\Support\Locale::html() }}",
       "potentialAction": [
         {
           "@type": "ReadAction",
@@ -52,7 +56,7 @@
       "@id": "https://empregosyoyota.net/#website",
       "url": "https://empregosyoyota.net/",
       "name": "Empregos Yoyota",
-      "description": "Site Angolano com vagas de emprego em Angola e oportunidades de recrutamento.",
+      "description": {!! json_encode(__('Site Angolano com vagas de emprego em Angola e oportunidades de recrutamento.'), JSON_UNESCAPED_UNICODE) !!},
       "publisher": {
         "@id": "https://empregosyoyota.net/#organization"
       },
@@ -70,7 +74,7 @@
           }
         }
       ],
-      "inLanguage": "pt-AO"
+      "inLanguage": "{{ \App\Support\Locale::html() }}"
     },
     {
       "@type": "Organization",
@@ -79,7 +83,7 @@
       "url": "https://empregosyoyota.net/",
       "logo": {
         "@type": "ImageObject",
-        "inLanguage": "pt-AO",
+        "inLanguage": "{{ \App\Support\Locale::html() }}",
         "@id": "https://empregosyoyota.net/#/schema/logo/image/",
         "url": "https://empregosyoyota.net/assets/logo-yoyota.png",
         "contentUrl": "https://empregosyoyota.net/assets/logo-yoyota.png",
@@ -107,26 +111,26 @@
 
 <section class="jobs-hero">
     <div class="container">
-        <h1 class="jobs-hero-title">{{ $title ?? 'Vagas de Emprego' }}</h1>
-        <p class="jobs-hero-subtitle">Encontre as melhores oportunidades de emprego, atualizadas todos os dias.</p>
-        <span class="jobs-hero-count"><i class="bi bi-briefcase"></i> {{ $jobs->total() }} vaga(s) encontrada(s)</span>
+        <h1 class="jobs-hero-title">{{ $title ?? __('Vagas de Emprego') }}</h1>
+        <p class="jobs-hero-subtitle">{{ __('Encontre as melhores oportunidades de emprego, atualizadas todos os dias.') }}</p>
+        <span class="jobs-hero-count"><i class="bi bi-briefcase"></i> {{ __(':count vaga(s) encontrada(s)', ['count' => $jobs->total()]) }}</span>
     </div>
 </section>
 
 <div class="container my-5">
     <div class="row">
         <div class="col-lg-8">
-            <form action="{{ route('search') }}" method="GET" class="jobs-search-form">
-                <input type="search" class="jobs-search-input" placeholder="Pesquisar por cargo, empresa..." aria-label="Search" name="query"/>
-                <input type="text" class="jobs-search-input" placeholder="Cidade ou Província" aria-label="Localização" name="location"/>
-                <button type="submit" class="jobs-search-btn">Pesquisar</button>
+            <form action="{{ lroute('search') }}" method="GET" class="jobs-search-form">
+                <input type="search" class="jobs-search-input" placeholder="{{ __('Pesquisar por cargo, empresa...') }}" aria-label="{{ __('Pesquisar') }}" name="query"/>
+                <input type="text" class="jobs-search-input" placeholder="{{ __('Cidade ou Província') }}" aria-label="{{ __('Localização') }}" name="location"/>
+                <button type="submit" class="jobs-search-btn">{{ __('Pesquisar') }}</button>
             </form>
 
             @if($jobs->count() > 0)
             <div class="job-list">
                 @foreach($jobs as $job)
 
-                    <a href="{{ url('/empregos/' . $job['slug']) }}" class="job-card-item">
+                    <a href="{{ lurl('/empregos/' . $job['slug']) }}" class="job-card-item">
                         <div class="job-card-icon">
                             <i class="bi bi-briefcase"></i>
                         </div>
@@ -149,18 +153,18 @@
             @else
             <div class="jobs-empty">
                 <i class="bi bi-search" style="font-size:2rem;"></i>
-                <p class="mt-2 mb-0">Nenhuma vaga encontrada de momento.</p>
+                <p class="mt-2 mb-0">{{ __('Nenhuma vaga encontrada de momento.') }}</p>
             </div>
             @endif
         </div>
 
         <div class="col-lg-4">
             <div class="filter-card">
-                <div class="filter-card-header">Filtrar por Categoria</div>
+                <div class="filter-card-header">{{ __('Filtrar por Categoria') }}</div>
                 <div class="filter-card-body">
-                    <a href="{{ url('/empregos') }}" class="filter-link">Todos</a>
+                    <a href="{{ lurl('/empregos') }}" class="filter-link">{{ __('Todos') }}</a>
                     @foreach($categories as $item)
-                        <a href="{{ url('/categories/' . $item['id']) }}" class="filter-link">{{ $item['name'] }}</a>
+                        <a href="{{ lurl('/categories/' . $item['id']) }}" class="filter-link">{{ $item['name'] }}</a>
                     @endforeach
                 </div>
             </div>

@@ -3,6 +3,8 @@
 @section('description', strip_tags($article['description']))
 @section('url', asset('storage/' . $article['photo']))
 @section('canonical_link', url('/articles/'. $article['slug']))
+{{-- O texto do artigo e sempre o mesmo (portugues): a versao /en nao e indexada separadamente. --}}
+@section('no_hreflang', '1')
 @section('head-scripts')
 {{-- Pre-carrega a imagem principal (elemento LCP) para acelerar o carregamento --}}
 @if(!empty($article['photo']))
@@ -57,7 +59,7 @@
                 "@type": "BreadcrumbList",
                 "@id": "{{url('/articles/'. $article['slug'])}}/#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Início", "item": "https://empregosyoyota.net/"},
+                    {"@type": "ListItem", "position": 1, "name": {!! json_encode(__('Início'), JSON_UNESCAPED_UNICODE) !!}, "item": "{{ lurl('/') }}"},
                     {"@type": "ListItem", "position": 2, "name": "{{$article['title']}}"}
                 ]
             },
@@ -251,7 +253,7 @@
 <!-- Hero -->
 <section class="article-hero">
     <div class="container">
-        <a href="{{ url('/articles') }}" class="article-breadcrumb"><i class="bi bi-arrow-right" style="transform:scaleX(-1);"></i> Voltar aos artigos</a>
+        <a href="{{ lurl('/articles') }}" class="article-breadcrumb"><i class="bi bi-arrow-right" style="transform:scaleX(-1);"></i> {{ __('Voltar aos artigos') }}</a>
 
         <div>
             <span class="article-badge"><i class="bi bi-calendar3"></i> {{ date_format(new DateTime($article['created_at']), 'd-m-Y') }}</span>
@@ -262,7 +264,7 @@
         <a class="btn-share-article"
            href="https://api.whatsapp.com/send?text={{ urlencode($article['title'] . "\n" . url('/articles/' . $article['slug'])) }}"
            target="_blank" rel="noopener">
-            <i class="bi bi-whatsapp"></i> Partilhar via WhatsApp
+            <i class="bi bi-whatsapp"></i> {{ __('Partilhar via WhatsApp') }}
         </a>
     </div>
 </section>
@@ -299,9 +301,9 @@
 
         <!-- Últimas Oportunidades -->
         <div class="article-sidebar-card">
-            <div class="article-sidebar-card-header"><i class="bi bi-briefcase me-2"></i>Últimas Oportunidades</div>
+            <div class="article-sidebar-card-header"><i class="bi bi-briefcase me-2"></i>{{ __('Últimas Oportunidades') }}</div>
             @foreach($LastJobs->take(5) as $lastJob)
-            <a href="{{ url('/empregos/' . $lastJob['slug']) }}" class="article-sidebar-item">
+            <a href="{{ lurl('/empregos/' . $lastJob['slug']) }}" class="article-sidebar-item">
                 <p class="article-sidebar-item-title">{{ $lastJob['title'] }}</p>
                 <p class="article-sidebar-item-meta mb-1">{{ $lastJob['company'] }}</p>
                 <span class="article-sidebar-item-meta"><i class="bi bi-geo-alt"></i> {{ $lastJob['province'] }}</span>
@@ -311,9 +313,9 @@
 
         <!-- Últimas Notícias -->
         <div class="article-sidebar-card">
-            <div class="article-sidebar-card-header"><i class="bi bi-journal-text me-2"></i>Últimas Notícias</div>
+            <div class="article-sidebar-card-header"><i class="bi bi-journal-text me-2"></i>{{ __('Últimas Notícias') }}</div>
             @foreach($LastArticles->take(5) as $lastArticle)
-            <a href="{{ url('/articles/' . $lastArticle['slug']) }}" class="article-sidebar-item">
+            <a href="{{ lurl('/articles/' . $lastArticle['slug']) }}" class="article-sidebar-item">
                 <p class="article-sidebar-item-title">{{ $lastArticle['title'] }}</p>
                 <span class="article-sidebar-item-meta">{{ date_format(new DateTime($lastArticle['created_at']), 'd-m-Y') }}</span>
             </a>

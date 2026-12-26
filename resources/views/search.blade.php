@@ -1,41 +1,43 @@
 @extends('template.app')
-@section('title', 'Oportunidades de Emprego')
-@section('description', 'É uma plataforma que reúne oportunidades de emprego no solo angolano, tendo como fonte principal o "Jornal de Angola", criada aos 5 de Dezembro de 2018, a Empregos Yoyota tem ajudado muita gente a encontrar empregos no solo angolano')
-@section('canonical_link', url('/empregos'))
+@section('title', __('Oportunidades de Emprego'))
+@section('description', __('É uma plataforma que reúne oportunidades de emprego no solo angolano, tendo como fonte principal o "Jornal de Angola", criada aos 5 de Dezembro de 2018, a Empregos Yoyota tem ajudado muita gente a encontrar empregos no solo angolano'))
+@section('canonical_link', lurl('/empregos'))
+{{-- O canonical aponta para a listagem: nao anunciar versoes de idioma da pesquisa. --}}
+@section('no_hreflang', '1')
 @section('content')
 
 <section class="jobs-hero">
     <div class="container">
         <h1 class="jobs-hero-title">
             @if(!empty($query) && !empty($location))
-                Resultados para &ldquo;{{ $query }}&rdquo; em {{ $location }}
+                {!! __('Resultados para :query em :location', ['query' => '&ldquo;' . e($query) . '&rdquo;', 'location' => e($location)]) !!}
             @elseif(!empty($query))
-                Resultados para &ldquo;{{ $query }}&rdquo;
+                {!! __('Resultados para :query', ['query' => '&ldquo;' . e($query) . '&rdquo;']) !!}
             @elseif(!empty($location))
-                Vagas em {{ $location }}
+                {{ __('Vagas em :location', ['location' => $location]) }}
             @else
-                Pesquisar Vagas
+                {{ __('Pesquisar Vagas') }}
             @endif
         </h1>
-        <p class="jobs-hero-subtitle">Encontre as melhores oportunidades de emprego, atualizadas todos os dias.</p>
-        <span class="jobs-hero-count"><i class="bi bi-briefcase"></i> {{ $jobs->total() }} vaga(s) encontrada(s)</span>
+        <p class="jobs-hero-subtitle">{{ __('Encontre as melhores oportunidades de emprego, atualizadas todos os dias.') }}</p>
+        <span class="jobs-hero-count"><i class="bi bi-briefcase"></i> {{ __(':count vaga(s) encontrada(s)', ['count' => $jobs->total()]) }}</span>
     </div>
 </section>
 
 <div class="container my-5">
     <div class="row">
         <div class="col-lg-8">
-            <form action="{{ route('search') }}" method="GET" class="jobs-search-form">
-                <input type="search" class="jobs-search-input" placeholder="Cargo, empresa ou competências" aria-label="Search" name="query" value="{{ $query }}"/>
-                <input type="text" class="jobs-search-input" placeholder="Cidade ou Província" aria-label="Localização" name="location" value="{{ $location }}"/>
-                <button type="submit" class="jobs-search-btn">Pesquisar</button>
+            <form action="{{ lroute('search') }}" method="GET" class="jobs-search-form">
+                <input type="search" class="jobs-search-input" placeholder="{{ __('Cargo, empresa ou competências') }}" aria-label="{{ __('Pesquisar') }}" name="query" value="{{ $query }}"/>
+                <input type="text" class="jobs-search-input" placeholder="{{ __('Cidade ou Província') }}" aria-label="{{ __('Localização') }}" name="location" value="{{ $location }}"/>
+                <button type="submit" class="jobs-search-btn">{{ __('Pesquisar') }}</button>
             </form>
 
             @if($jobs->count() > 0)
             <div class="job-list">
                 @foreach($jobs as $job)
 
-                    <a href="{{ url('/empregos/' . $job['slug']) }}" class="job-card-item">
+                    <a href="{{ lurl('/empregos/' . $job['slug']) }}" class="job-card-item">
                         <div class="job-card-icon">
                             <i class="bi bi-briefcase"></i>
                         </div>
@@ -60,9 +62,13 @@
                 <i class="bi bi-search" style="font-size:2rem;"></i>
                 <p class="mt-2 mb-0">
                     @if(!empty($location))
-                        Nenhuma vaga encontrada{{ !empty($query) ? " para \"{$query}\"" : '' }} em "{{ $location }}".
+                        @if(!empty($query))
+                            {{ __('Nenhuma vaga encontrada para ":query" em ":location".', ['query' => $query, 'location' => $location]) }}
+                        @else
+                            {{ __('Nenhuma vaga encontrada em ":location".', ['location' => $location]) }}
+                        @endif
                     @else
-                        Nenhuma vaga encontrada para esta pesquisa.
+                        {{ __('Nenhuma vaga encontrada para esta pesquisa.') }}
                     @endif
                 </p>
             </div>
@@ -71,11 +77,11 @@
 
         <div class="col-lg-4">
             <div class="filter-card">
-                <div class="filter-card-header">Filtrar por Categoria</div>
+                <div class="filter-card-header">{{ __('Filtrar por Categoria') }}</div>
                 <div class="filter-card-body">
-                    <a href="{{ url('/empregos') }}" class="filter-link">Todos</a>
+                    <a href="{{ lurl('/empregos') }}" class="filter-link">{{ __('Todos') }}</a>
                     @foreach($categories as $item)
-                        <a href="{{ url('/categories/' . $item['id']) }}" class="filter-link">{{ $item['name'] }}</a>
+                        <a href="{{ lurl('/categories/' . $item['id']) }}" class="filter-link">{{ $item['name'] }}</a>
                     @endforeach
                 </div>
             </div>

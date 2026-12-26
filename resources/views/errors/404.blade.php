@@ -1,6 +1,7 @@
 @extends('template.app')
-@section('title', 'Página não encontrada')
-@section('description', 'É uma plataforma que reúne oportunidades de emprego no solo angolano, tendo como fonte principal o "Jornal de Angola", criada aos 5 de Dezembro de 2018, a Empregos Yoyota tem ajudado muita gente a encontrar empregos no solo angolano')
+@section('title', __('Página não encontrada'))
+@section('no_hreflang', '1')
+@section('description', __('É uma plataforma que reúne oportunidades de emprego no solo angolano, tendo como fonte principal o "Jornal de Angola", criada aos 5 de Dezembro de 2018, a Empregos Yoyota tem ajudado muita gente a encontrar empregos no solo angolano'))
 @section('content')
 <style>
     * {
@@ -579,24 +580,24 @@
     <div class="container">
         <div class="error-content">
             <div class="error-number">404</div>
-            <h1 class="error-title">Oops! Página Não Encontrada</h1>
+            <h1 class="error-title">{{ __('Oops! Página Não Encontrada') }}</h1>
             <p class="error-subtitle">
-                A página que você está procurando pode ter sido removida, teve seu nome alterado ou está temporariamente indisponível.
+                {{ __('A página que você está procurando pode ter sido removida, teve seu nome alterado ou está temporariamente indisponível.') }}
             </p>
 
             <!-- Search Form -->
             <div class="row justify-content-center">
                 <div class="col-12 col-md-8 col-lg-6">
-                    <form class="search-form" action="{{ route('search') }}" method="GET">
+                    <form class="search-form" action="{{ lroute('search') }}" method="GET">
                         <input 
                             type="text" 
                             class="search-input" 
-                            placeholder="Procurar vagas, empresas..."
-                            aria-label="Search" aria-describedby="search-addon" name="query"
+                            placeholder="{{ __('Procurar vagas, empresas...') }}"
+                            aria-label="{{ __('Pesquisar') }}" aria-describedby="search-addon" name="query"
                         >
                         <button type="submit" class="search-btn">
                             <i class="bi bi-search"></i>
-                            <span class="d-none d-sm-inline ms-1">Buscar</span>
+                            <span class="d-none d-sm-inline ms-1">{{ __('Buscar') }}</span>
                         </button>
                     </form>
                 </div>
@@ -604,27 +605,27 @@
 
             <!-- Action Buttons -->
             <div class="error-actions">
-                <a href="{{ url('/') }}" class="btn btn-dark">
+                <a href="{{ lurl('/') }}" class="btn btn-dark">
                     <i class="bi bi-house me-2"></i>
-                    Voltar ao Início
+                    {{ __('Voltar ao Início') }}
                 </a>
             </div>
 
             <!-- Suggestions -->
             <div class="suggestions">
-                <h3 class="suggestions-title">Talvez você esteja procurando por:</h3>
+                <h3 class="suggestions-title">{{ __('Talvez você esteja procurando por:') }}</h3>
                 <div class="row g-3">
                     <div class="col-12 col-md-6 col-lg-4">
                         <div class="suggestion-card">
                             <div class="suggestion-icon">
                                 <i class="bi bi-briefcase"></i>
                             </div>
-                            <h4 class="suggestion-title">Vagas de Emprego</h4>
+                            <h4 class="suggestion-title">{{ __('Vagas de Emprego') }}</h4>
                             <p class="suggestion-description">
-                                Encontre as melhores oportunidades de trabalho em Angola
+                                {{ __('Encontre as melhores oportunidades de trabalho em Angola') }}
                             </p>
-                            <a href="{{ url('/empregos') }}" class="suggestion-link">
-                                Ver Vagas <i class="bi bi-arrow-right ms-1"></i>
+                            <a href="{{ lurl('/empregos') }}" class="suggestion-link">
+                                {{ __('Ver Vagas') }} <i class="bi bi-arrow-right ms-1"></i>
                             </a>
                         </div>
                     </div>
@@ -634,12 +635,12 @@
                             <div class="suggestion-icon">
                                 <i class="bi bi-send"></i>
                             </div>
-                            <h4 class="suggestion-title">Candidaturas Automáticas</h4>
+                            <h4 class="suggestion-title">{{ __('Candidaturas Automáticas') }}</h4>
                             <p class="suggestion-description">
-                                Deixe que façamos as candidaturas por você
+                                {{ __('Deixe que façamos as candidaturas por você') }}
                             </p>
                             <a href="#" class="suggestion-link">
-                                Ver Planos <i class="bi bi-arrow-right ms-1"></i>
+                                {{ __('Ver Planos') }} <i class="bi bi-arrow-right ms-1"></i>
                             </a>
                         </div>
                     </div>
@@ -649,12 +650,12 @@
                             <div class="suggestion-icon">
                                 <i class="bi bi-file-earmark-text"></i>
                             </div>
-                            <h4 class="suggestion-title">Modelos de CV</h4>
+                            <h4 class="suggestion-title">{{ __('Modelos de CV') }}</h4>
                             <p class="suggestion-description">
-                                Crie um currículo profissional e moderno
+                                {{ __('Crie um currículo profissional e moderno') }}
                             </p>
-                            <a href="{{ url('articles/varios-modelos-de-curriculos-no-word-para-baixar-de-graca') }}" class="suggestion-link">
-                                Ver Modelos <i class="bi bi-arrow-right ms-1"></i>
+                            <a href="{{ lurl('/articles/varios-modelos-de-curriculos-no-word-para-baixar-de-graca') }}" class="suggestion-link">
+                                {{ __('Ver Modelos') }} <i class="bi bi-arrow-right ms-1"></i>
                             </a>
                         </div>
                     </div>

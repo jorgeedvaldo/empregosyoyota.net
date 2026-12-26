@@ -18,7 +18,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        // lurl() e lroute(): links internos na lingua do pedido (ver App\Support\Locale).
+        require_once app_path('Support/helpers.php');
     }
 
     /**

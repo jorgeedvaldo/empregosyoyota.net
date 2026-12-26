@@ -3,7 +3,7 @@
 @php
     $countryIdToCode = [1 => 'ao', 2 => 'br', 3 => 'mz', 4 => 'int', 5 => 'pt'];
     $countryCode     = $countryIdToCode[$job->country_id] ?? 'ao';
-    $countryNames    = ['ao' => 'Angola', 'br' => 'Brasil', 'mz' => 'Moçambique', 'int' => 'Internacional / Remoto', 'pt' => 'Portugal'];
+    $countryNames    = ['ao' => __('Angola'), 'br' => __('Brasil'), 'mz' => __('Moçambique'), 'int' => __('Internacional / Remoto'), 'pt' => __('Portugal')];
     $countryISO      = ['ao' => 'AO',     'br' => 'BR',     'mz' => 'MZ',         'pt' => 'PT'];
     $countryName     = $countryNames[$countryCode];
 
@@ -44,7 +44,7 @@
 
     $jobsUrl = isset($country)
         ? url("/{$country}/empregos")
-        : url('/empregos');
+        : lurl('/empregos');
 
     $siteUrl = url('/');
 
@@ -52,7 +52,7 @@
     $previousJobUrl = $previousJob
         ? (isset($country)
             ? url("/{$country}/empregos/{$previousJob->slug}")
-            : url("/empregos/{$previousJob->slug}"))
+            : lurl("/empregos/{$previousJob->slug}"))
         : null;
 @endphp
 
@@ -60,6 +60,8 @@
 @section('description', strip_tags($job['description']))
 @section('url', asset('storage/' . $job['photo']))
 @section('canonical_link', $jobUrl)
+{{-- A descricao da vaga e sempre a mesma: a versao /en nao e indexada separadamente. --}}
+@section('no_hreflang', '1')
 @section('created_at', $job->created_at)
 @section('updated_at', $job->updated_at)
 
@@ -472,12 +474,12 @@
 <!-- Hero -->
 <section class="job-hero">
     <div class="container">
-        <a href="{{ $jobsUrl }}" class="job-breadcrumb"><i class="bi bi-arrow-right" style="transform:scaleX(-1);"></i> Voltar às vagas</a>
+        <a href="{{ $jobsUrl }}" class="job-breadcrumb"><i class="bi bi-arrow-right" style="transform:scaleX(-1);"></i> {{ __('Voltar às vagas') }}</a>
 
         <div class="job-badges">
             <span class="job-badge"><i class="bi bi-geo-alt"></i> {{ $job['province'] }}</span>
             <span class="job-badge">{{ $countryName }}</span>
-            <span class="job-badge"><i class="bi bi-briefcase"></i> Tempo Inteiro</span>
+            <span class="job-badge"><i class="bi bi-briefcase"></i> {{ __('Tempo Inteiro') }}</span>
             <span class="job-badge"><i class="bi bi-calendar3"></i> {{ date_format(new DateTime($job['created_at']), 'd-m-Y') }}</span>
         </div>
 
@@ -488,23 +490,23 @@
             @if($applyHref)
                 @if(str_starts_with($applyHref, 'http'))
                 <a href="{{ $applyHref }}" class="btn-apply" target="_blank" rel="noopener">
-                    <i class="bi bi-send-fill"></i> Candidatar-se
+                    <i class="bi bi-send-fill"></i> {{ __('Candidatar-se') }}
                 </a>
                 @else
                 <a href="{{ $applyHref }}" class="btn-apply">
-                    <i class="bi bi-send-fill"></i> Candidatar-se
+                    <i class="bi bi-send-fill"></i> {{ __('Candidatar-se') }}
                 </a>
                 @endif
             @else
                 <a href="#candidatura" class="btn-apply">
-                    <i class="bi bi-send-fill"></i> Ver Como Candidatar-se
+                    <i class="bi bi-send-fill"></i> {{ __('Ver Como Candidatar-se') }}
                 </a>
             @endif
 
             <a class="btn-share whatsapp"
                href="https://api.whatsapp.com/send?text={{ urlencode($job['title'] . "\n" . $jobUrl) }}"
                target="_blank" rel="noopener">
-                <i class="bi bi-whatsapp"></i> Partilhar
+                <i class="bi bi-whatsapp"></i> {{ __('Partilhar') }}
             </a>
             <a class="btn-share linkedin"
                href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($jobUrl) }}"
@@ -530,7 +532,7 @@
             </div>
 
             @if($previousJobUrl)
-            <a href="{{ $previousJobUrl }}" class="btn-next-job">Ver Próxima Vaga <i class="bi bi-arrow-right"></i></a>
+            <a href="{{ $previousJobUrl }}" class="btn-next-job">{{ __('Ver Próxima Vaga') }} <i class="bi bi-arrow-right"></i></a>
             @endif
 
             <!-- Anúncio 1 -->
@@ -540,27 +542,27 @@
             @include('partials.adsense', ['slot' => '7583808877', 'layout' => 'in-article', 'format' => 'fluid', 'style' => 'display:block; text-align:center;'])
 
             <div class="job-card">
-                <h2 class="job-card-title"><i class="bi bi-file-earmark-text"></i> Descrição da Vaga</h2>
+                <h2 class="job-card-title"><i class="bi bi-file-earmark-text"></i> {{ __('Descrição da Vaga') }}</h2>
                 <div class="content">
                     {!! $job['description'] !!}
                 </div>
             </div>
 
             <div class="job-card" id="candidatura">
-                <h2 class="job-card-title"><i class="bi bi-send"></i> Como Candidatar-se</h2>
+                <h2 class="job-card-title"><i class="bi bi-send"></i> {{ __('Como Candidatar-se') }}</h2>
                 <ul class="job-meta-list">
-                    <li><span class="job-meta-label">Empresa</span><span class="job-meta-value">{{ $job['company'] }}</span></li>
-                    <li><span class="job-meta-label">E-mail ou link de candidatura</span><span class="job-meta-value">{{ $job['email_or_link'] }}</span></li>
+                    <li><span class="job-meta-label">{{ __('Empresa') }}</span><span class="job-meta-value">{{ $job['company'] }}</span></li>
+                    <li><span class="job-meta-label">{{ __('E-mail ou link de candidatura') }}</span><span class="job-meta-value">{{ $job['email_or_link'] }}</span></li>
                 </ul>
             </div>
 
             <div class="whatsapp-cta">
                 <div>
-                    <strong>Entre no nosso {{ $whatsappChannel['label'] }} do WhatsApp</strong>
-                    <p class="mb-0">Receba as vagas de emprego {{ $isInternational ? 'internacionais e remotas' : 'em ' . $countryName }} em primeira mão.</p>
+                    <strong>{{ __('Entre no nosso :type do WhatsApp', ['type' => __($whatsappChannel['label'])]) }}</strong>
+                    <p class="mb-0">{{ $isInternational ? __('Receba as vagas de emprego internacionais e remotas em primeira mão.') : __('Receba as vagas de emprego em :country em primeira mão.', ['country' => $countryName]) }}</p>
                 </div>
                 <a href="{{ $whatsappChannel['url'] }}" target="_blank" rel="noopener">
-                    <i class="bi bi-whatsapp"></i> Entrar no {{ ucfirst($whatsappChannel['label']) }}
+                    <i class="bi bi-whatsapp"></i> {{ __('Entrar no :type', ['type' => __(ucfirst($whatsappChannel['label']))]) }}
                 </a>
             </div>
 
@@ -568,7 +570,7 @@
             @include('partials.app-download')
 
             @if($previousJobUrl)
-            <a href="{{ $previousJobUrl }}" class="btn-next-job">Ver Próxima Vaga <i class="bi bi-arrow-right"></i></a>
+            <a href="{{ $previousJobUrl }}" class="btn-next-job">{{ __('Ver Próxima Vaga') }} <i class="bi bi-arrow-right"></i></a>
             @endif
 
             <!-- Anúncio adaptável -->
@@ -579,13 +581,12 @@
 
             @if($countryCode === 'ao')
             <div class="law-banner">
-                <h2>Conheça a Lei Geral do Trabalho Angolana</h2>
+                <h2>{{ __('Conheça a Lei Geral do Trabalho Angolana') }}</h2>
                 <p>
-                    Informe-se sobre os seus direitos e deveres como trabalhador em Angola.
-                    A Lei Geral do Trabalho regula as relações laborais no mercado de trabalho angolano.
+                    {{ __('Informe-se sobre os seus direitos e deveres como trabalhador em Angola. A Lei Geral do Trabalho regula as relações laborais no mercado de trabalho angolano.') }}
                 </p>
-                <a href="{{ url('/articles/lei-geral-do-trabalho-lei-no-1223-de-27-de-dezembro') }}" class="btn-apply">
-                    Consulte a Lei Geral do Trabalho
+                <a href="{{ lurl('/articles/lei-geral-do-trabalho-lei-no-1223-de-27-de-dezembro') }}" class="btn-apply">
+                    {{ __('Consulte a Lei Geral do Trabalho') }}
                 </a>
             </div>
             @endif
@@ -597,12 +598,12 @@
 
             <!-- Últimas Oportunidades do mesmo país -->
             <div class="sidebar-card">
-                <div class="sidebar-card-header"><i class="bi bi-briefcase me-2"></i>Últimas Oportunidades</div>
+                <div class="sidebar-card-header"><i class="bi bi-briefcase me-2"></i>{{ __('Últimas Oportunidades') }}</div>
                 @foreach($LastJobs->take(5) as $lastJob)
                 @php
                     $lastJobUrl = isset($country)
                         ? url("/{$country}/empregos/{$lastJob['slug']}")
-                        : url("/empregos/{$lastJob['slug']}");
+                        : lurl("/empregos/{$lastJob['slug']}");
                 @endphp
                 <a href="{{ $lastJobUrl }}" class="sidebar-item">
                     <p class="sidebar-item-title">{{ $lastJob['title'] }}</p>
@@ -614,9 +615,9 @@
 
             <!-- Últimas Notícias -->
             <div class="sidebar-card">
-                <div class="sidebar-card-header"><i class="bi bi-journal-text me-2"></i>Últimas Notícias</div>
+                <div class="sidebar-card-header"><i class="bi bi-journal-text me-2"></i>{{ __('Últimas Notícias') }}</div>
                 @foreach($LastArticles->take(5) as $article)
-                <a href="{{ url('/articles/' . $article['slug']) }}" class="sidebar-item">
+                <a href="{{ lurl('/articles/' . $article['slug']) }}" class="sidebar-item">
                     <p class="sidebar-item-title">{{ $article['title'] }}</p>
                     <span class="sidebar-item-meta">{{ date_format(new DateTime($article['created_at']), 'd-m-Y') }}</span>
                 </a>
