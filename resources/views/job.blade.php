@@ -18,6 +18,16 @@
         'address' => ['@type' => 'PostalAddress', 'addressCountry' => $iso],
     ], $intlCountries);
 
+    // Alem dos paises predefinidos, a vaga tambem fica ligada ao local que
+    // consta no campo "province" (vem primeiro na lista de jobLocation).
+    $intlProvince = trim((string) $job['province']);
+    if ($isInternational && $intlProvince !== '') {
+        array_unshift($intlJobLocations, [
+            '@type'   => 'Place',
+            'address' => ['@type' => 'PostalAddress', 'addressLocality' => $intlProvince],
+        ]);
+    }
+
     // Canal/grupo de WhatsApp de vagas, especifico por pais.
     $whatsappChannels = [
         'ao' => ['url' => 'https://whatsapp.com/channel/0029VaCfSeo0bIdgKs7bIB3t', 'label' => 'canal'],
