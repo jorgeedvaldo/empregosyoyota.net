@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Job;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
@@ -22,6 +23,10 @@ class InternationalJobsTest extends TestCase
         parent::setUp();
 
         config(['app.debug' => false]);
+
+        // Caches em ficheiro (listas, sitemap) sobrevivem entre corridas.
+        Cache::flush();
+        Cache::store(config('resilience.store'))->flush();
 
         $this->db = sys_get_temp_dir() . '/yoyota-intl-' . getmypid() . '.sqlite';
         touch($this->db);
@@ -141,6 +146,12 @@ class InternationalJobsTest extends TestCase
             return $c['name'];
         }, $posting['applicantLocationRequirements']);
 
+        // O primeiro local e o da "province" da vaga; os restantes sao os paises.
+        $primeiro = array_shift($posting['jobLocation']);
+        $this->assertSame('Place', $primeiro['@type']);
+        $this->assertSame('PostalAddress', $primeiro['address']['@type']);
+        $this->assertSame('Luanda', $primeiro['address']['addressLocality']);
+
         $locations = array_map(function ($l) {
             $this->assertSame('Place', $l['@type']);
             $this->assertSame('PostalAddress', $l['address']['@type']);
@@ -152,6 +163,22 @@ class InternationalJobsTest extends TestCase
         $this->assertContains('AO', $locations);
         $this->assertContains('US', $applicant);
         $resposta->assertSee('Internacional / Remoto');
+    }
+
+    /** @test */
+    public function sem_province_a_vaga_internacional_so_tem_os_paises(): void
+    {
+        $vaga = Job::withoutSyncingToSearch(function () {
+            $v = new Job(['title' => 'Analista Sem Local', 'company' => 'Empresa', 'province' => '', 'description' => '<p>x</p>', 'email_or_link' => 'a@b.com', 'photo' => 'images/jobs/default.jpg']);
+            $v->country_id = 4;
+            $v->save();
+            return $v;
+        });
+
+        $posting = $this->jobPosting($this->get('/empregos/' . $vaga->slug)->getContent());
+
+        $this->assertCount(count(config('international.countries')), $posting['jobLocation']);
+        $this->assertArrayHasKey('addressCountry', $posting['jobLocation'][0]['address']);
     }
 
     /** @test */
