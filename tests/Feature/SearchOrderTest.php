@@ -8,8 +8,8 @@ use Tests\Concerns\CreatesPublicSiteDatabase;
 use Tests\TestCase;
 
 /**
- * A pesquisa mostra sempre as vagas mais recentes primeiro. O indice de
- * texto so decide quais correspondem; a relevancia nao altera a ordem.
+ * A pesquisa procura na base de dados e mostra sempre as vagas mais recentes
+ * primeiro. A relevancia nao altera a ordem.
  */
 class SearchOrderTest extends TestCase
 {
@@ -19,9 +19,6 @@ class SearchOrderTest extends TestCase
     {
         parent::setUp();
         $this->bootSiteDatabase();
-
-        // Motor de pesquisa em memoria (o indice TNTSearch nao existe nos testes).
-        config(['scout.driver' => 'collection']);
     }
 
     protected function tearDown(): void
@@ -107,5 +104,45 @@ class SearchOrderTest extends TestCase
         $html = $this->get('/pesquisar?query=contador')->assertOk()->getContent();
         $this->assertStringContainsString('query=contador', $html);
         $this->assertStringContainsString('page=2', $html);
+    }
+
+    /** @test */
+    public function a_vaga_nova_aparece_logo_na_pesquisa(): void
+    {
+        $this->vaga('Vaga para Técnico de Instrumentos Offshore', '2023-12-19 10:00:00', 'Luanda', 'sistemas de bordo');
+        $this->vaga('Recruta-se Técnico de Sistemas e Infraestrutura de TI', '2026-12-22 10:00:00', 'Luanda', 'Empresa em Angola');
+
+        $ordem = $this->ordem('/pesquisar?query=' . urlencode('Técnico de Sistemas'), [
+            'Vaga para Técnico de Instrumentos Offshore',
+            'Recruta-se Técnico de Sistemas e Infraestrutura de TI',
+        ]);
+
+        // A nova vem primeiro; a antiga tambem tem as duas palavras (titulo + descricao).
+        $this->assertSame(['Recruta-se Técnico de Sistemas e Infraestrutura de TI', 'Vaga para Técnico de Instrumentos Offshore'], $ordem);
+    }
+
+    /** @test */
+    public function todas_as_palavras_tem_de_aparecer_e_as_de_ligacao_sao_ignoradas(): void
+    {
+        $this->vaga('Técnico de Sistemas', '2026-05-01 10:00:00');
+        $this->vaga('Técnico Sistemas Júnior', '2026-04-01 10:00:00');   // sem "de"
+        $this->vaga('Técnico de Eletricidade', '2026-06-01 10:00:00');   // falta "sistemas"
+        $this->vaga('Gestor de Sistemas', '2026-07-01 10:00:00');        // falta "tecnico"
+
+        $ordem = $this->ordem('/pesquisar?query=' . urlencode('Técnico de Sistemas'), [
+            'Técnico de Sistemas', 'Técnico Sistemas Júnior', 'Técnico de Eletricidade', 'Gestor de Sistemas',
+        ]);
+
+        $this->assertSame(['Técnico de Sistemas', 'Técnico Sistemas Júnior'], $ordem);
+    }
+
+    /** @test */
+    public function termos_so_com_palavras_de_ligacao_ou_simbolos_nao_dao_erro(): void
+    {
+        $this->vaga('Programador C# Sénior', '2026-05-01 10:00:00');
+
+        $this->get('/pesquisar?query=' . urlencode('de'))->assertOk();
+        $this->get('/pesquisar?query=' . urlencode('%_\\'))->assertOk();
+        $this->assertSame(['Programador C# Sénior'], $this->ordem('/pesquisar?query=' . urlencode('C#'), ['Programador C# Sénior']));
     }
 }

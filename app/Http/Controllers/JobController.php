@@ -186,30 +186,22 @@ class JobController extends Controller
         }
     }
 
-    /**
-     * Quantos ids o indice de texto (TNTSearch) devolve, no maximo, por
-     * pesquisa. O indice so decide SE uma vaga corresponde ao termo; a
-     * ordem e sempre a data (ver search()).
-     */
-    const SEARCH_MATCH_LIMIT = 1000;
-
     public function search(Request $request)
     {
         $query = trim((string) $request->input('query'));
         $location = trim((string) $request->input('location'));
         $perPage = 30;
 
-        $jobs = Job::query();
+        // A lista so mostra titulo, empresa, provincia e data: nao carrega
+        // as descricoes (podem ser grandes) para as 30 vagas da pagina.
+        $jobs = Job::query()->select(['id', 'title', 'slug', 'company', 'province', 'created_at']);
 
         if ($query !== '') {
-            // O indice de texto (titulo, empresa, provincia, descricao) so diz
-            // quais as vagas que correspondem ao termo; a relevancia nao
-            // conta para a ordem dos resultados.
-            $jobs->whereIn('id', Job::search($query)->take(self::SEARCH_MATCH_LIMIT)->keys());
+            $this->whereMatchesQuery($jobs, $query);
         }
 
         if ($location !== '') {
-            $jobs->where('province', 'LIKE', "%{$location}%");
+            $jobs->where('province', 'LIKE', '%' . $this->escapeLike($location) . '%');
         }
 
         // Sempre da vaga mais recente para a mais antiga.
@@ -221,6 +213,51 @@ class JobController extends Controller
         $categories = Category::getCachedAll();
 
         return view('search', compact('categories', 'jobs', 'query', 'location'));
+    }
+
+    /**
+     * Cada palavra do termo tem de aparecer no titulo, na empresa, na
+     * provincia ou na descricao.
+     */
+    private function whereMatchesQuery($builder, string $query): void
+    {
+        foreach ($this->searchTerms($query) as $term) {
+            $like = '%' . $this->escapeLike($term) . '%';
+
+            $builder->where(function ($q) use ($like) {
+                $q->where('title', 'LIKE', $like)
+                    ->orWhere('company', 'LIKE', $like)
+                    ->orWhere('province', 'LIKE', $like)
+                    ->orWhere('description', 'LIKE', $like);
+            });
+        }
+    }
+
+    /**
+     * Palavras do termo de pesquisa, sem as de ligacao ("de", "para"...).
+     * Se sobrar nada (ex.: "C#" ou so palavras de ligacao), usa o termo
+     * inteiro tal como foi escrito.
+     */
+    private function searchTerms(string $query): array
+    {
+        $words = preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($query), -1, PREG_SPLIT_NO_EMPTY);
+        $stop = config('search.stopwords', []);
+
+        $terms = array_values(array_unique(array_filter($words, function ($w) use ($stop) {
+            return mb_strlen($w) >= 2 && ! in_array($w, $stop, true);
+        })));
+
+        if ($terms === []) {
+            return [mb_strtolower($query)];
+        }
+
+        return array_slice($terms, 0, (int) config('search.max_terms', 6));
+    }
+
+    /** Escapa % _ e \ para o LIKE tratar o texto do utilizador literalmente. */
+    private function escapeLike(string $value): string
+    {
+        return str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $value);
     }
 
     public function feedGenerator()

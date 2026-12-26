@@ -102,19 +102,17 @@ trait CreatesPublicSiteDatabase
     {
         // country_id nao e "fillable" no modelo: atribui-se a mao. O slug e
         // gerado pelo proprio modelo a partir do titulo.
-        return Job::withoutSyncingToSearch(function () use ($countryId, $titulo) {
-            $vaga = new Job([
-                'title' => $titulo,
-                'company' => 'Empresa',
-                'province' => 'Luanda',
-                'description' => '<p>Descricao</p>',
-                'email_or_link' => 'rh@empresa.com',
-                'photo' => 'images/jobs/default.jpg',
-            ]);
-            $vaga->country_id = $countryId;
-            $vaga->save();
+        $vaga = new Job([
+            'title' => $titulo,
+            'company' => 'Empresa',
+            'province' => 'Luanda',
+            'description' => '<p>Descricao</p>',
+            'email_or_link' => 'rh@empresa.com',
+            'photo' => 'images/jobs/default.jpg',
+        ]);
+        $vaga->country_id = $countryId;
+        $vaga->save();
 
-            return $vaga;
-        });
+        return $vaga;
     }
 }

@@ -166,18 +166,13 @@ class PublicPagesSurviveOutageTest extends TestCase
         //    Sem atraso nenhum: tem de aparecer na pagina publica e no
         //    snapshot imediatamente a seguir, sem warm, sem cron.
         // --------------------------------------------------------------
-        // withoutSyncingToSearch(): os testes nao precisam do indice
-        // TNTSearch real, so dos eventos Eloquent (saved/deleted) que
-        // alimentam o snapshot e invalidam a cache.
-        $novaVaga = Job::withoutSyncingToSearch(function () {
-            return Job::create([
-                'title' => 'Engenheiro de Software',
-                'company' => 'Empresa Beta',
-                'province' => 'Benguela',
-                'description' => 'Vaga nova, publicada agora mesmo.',
-                'email_or_link' => 'rh@beta.ao',
-            ]);
-        });
+        $novaVaga = Job::create([
+            'title' => 'Engenheiro de Software',
+            'company' => 'Empresa Beta',
+            'province' => 'Benguela',
+            'description' => 'Vaga nova, publicada agora mesmo.',
+            'email_or_link' => 'rh@beta.ao',
+        ]);
         $novaVaga->refresh();
 
         // Apareceu de imediato na listagem publica (MySQL ainda ligado):
@@ -239,15 +234,13 @@ class PublicPagesSurviveOutageTest extends TestCase
         // --------------------------------------------------------------
         $this->restauraBaseDeDados();
 
-        $outraVaga = Job::withoutSyncingToSearch(function () {
-            return Job::create([
-                'title' => 'Analista Financeiro',
-                'company' => 'Empresa Gama',
-                'province' => 'Huambo',
-                'description' => 'Confirma que as escritas voltam ao normal.',
-                'email_or_link' => 'rh@gama.ao',
-            ]);
-        });
+        $outraVaga = Job::create([
+            'title' => 'Analista Financeiro',
+            'company' => 'Empresa Gama',
+            'province' => 'Huambo',
+            'description' => 'Confirma que as escritas voltam ao normal.',
+            'email_or_link' => 'rh@gama.ao',
+        ]);
 
         $this->get('/empregos/' . $outraVaga->slug)->assertOk()->assertSee('Analista Financeiro');
     }
@@ -260,17 +253,15 @@ class PublicPagesSurviveOutageTest extends TestCase
     /** @test */
     public function visitar_muitas_paginas_distintas_nao_faz_crescer_a_pasta_de_cache(): void
     {
-        Job::withoutSyncingToSearch(function () {
-            for ($i = 2; $i <= 40; $i++) {
-                Job::create([
-                    'title' => "Vaga numero {$i}",
-                    'company' => 'Empresa Teste',
-                    'province' => 'Luanda',
-                    'description' => 'Vaga de carga para o teste de inodes.',
-                    'email_or_link' => 'rh@teste.ao',
-                ]);
-            }
-        });
+        for ($i = 2; $i <= 40; $i++) {
+            Job::create([
+                'title' => "Vaga numero {$i}",
+                'company' => 'Empresa Teste',
+                'province' => 'Luanda',
+                'description' => 'Vaga de carga para o teste de inodes.',
+                'email_or_link' => 'rh@teste.ao',
+            ]);
+        }
 
         $antes = $this->contarFicheirosNoStoreDeResiliencia();
 

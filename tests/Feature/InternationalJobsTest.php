@@ -82,12 +82,9 @@ class InternationalJobsTest extends TestCase
     /** @test */
     public function sem_province_a_vaga_internacional_so_tem_os_paises(): void
     {
-        $vaga = Job::withoutSyncingToSearch(function () {
-            $v = new Job(['title' => 'Analista Sem Local', 'company' => 'Empresa', 'province' => '', 'description' => '<p>x</p>', 'email_or_link' => 'a@b.com', 'photo' => 'images/jobs/default.jpg']);
-            $v->country_id = 4;
-            $v->save();
-            return $v;
-        });
+        $vaga = new Job(['title' => 'Analista Sem Local', 'company' => 'Empresa', 'province' => '', 'description' => '<p>x</p>', 'email_or_link' => 'a@b.com', 'photo' => 'images/jobs/default.jpg']);
+        $vaga->country_id = 4;
+        $vaga->save();
 
         $posting = $this->jobPosting($this->get('/empregos/' . $vaga->slug)->getContent());
 
