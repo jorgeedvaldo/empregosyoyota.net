@@ -159,6 +159,7 @@
                                     <li><a href="{{ url('/vagas-de-emprego-no-brasil') }}"><img src="{{ asset('assets/images/flags/br.svg') }}" alt="" width="16" height="16" class="rounded-circle me-1" loading="lazy"> Brasil</a></li>
                                     <li><a href="{{ url('/vagas-de-emprego-em-mocambique') }}"><img src="{{ asset('assets/images/flags/mz.svg') }}" alt="" width="16" height="16" class="rounded-circle me-1" loading="lazy"> Moçambique</a></li>
                                     <li><a href="{{ url('/vagas-de-emprego-em-portugal') }}"><img src="{{ asset('assets/images/flags/pt.svg') }}" alt="" width="16" height="16" class="rounded-circle me-1" loading="lazy"> Portugal</a></li>
+                                    <li><a href="{{ url('/int/empregos') }}"><img src="{{ asset('assets/images/flags/int.svg') }}" alt="" width="16" height="16" class="rounded-circle me-1" loading="lazy"> Internacional / Remoto</a></li>
                                 </ul>
                             </div>
                         </div>

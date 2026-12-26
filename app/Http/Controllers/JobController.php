@@ -20,6 +20,7 @@ class JobController extends Controller
             'ao' => 1,
             'br' => 2,
             'mz' => 3,
+            'int' => 4,
             'pt' => 5,
         ];
 
@@ -54,6 +55,7 @@ class JobController extends Controller
             'ao' => 'Angola',
             'br' => 'Brasil',
             'mz' => 'Moçambique',
+            'int' => 'Internacional / Remoto',
             'pt' => 'Portugal',
         ];
 

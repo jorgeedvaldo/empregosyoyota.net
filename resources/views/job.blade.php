@@ -1,11 +1,22 @@
 @extends('template.app')
 
 @php
-    $countryIdToCode = [1 => 'ao', 2 => 'br', 3 => 'mz', 5 => 'pt'];
+    $countryIdToCode = [1 => 'ao', 2 => 'br', 3 => 'mz', 4 => 'int', 5 => 'pt'];
     $countryCode     = $countryIdToCode[$job->country_id] ?? 'ao';
-    $countryNames    = ['ao' => 'Angola', 'br' => 'Brasil', 'mz' => 'Moçambique', 'pt' => 'Portugal'];
+    $countryNames    = ['ao' => 'Angola', 'br' => 'Brasil', 'mz' => 'Moçambique', 'int' => 'Internacional / Remoto', 'pt' => 'Portugal'];
     $countryISO      = ['ao' => 'AO',     'br' => 'BR',     'mz' => 'MZ',         'pt' => 'PT'];
     $countryName     = $countryNames[$countryCode];
+
+    // Vagas internacionais/remotas (country_id = 4): em vez de um unico pais,
+    // o JSON-LD lista todos os paises de config/international.php, tanto em
+    // applicantLocationRequirements como em jobLocation.
+    $isInternational = $countryCode === 'int';
+    $intlCountries   = $isInternational ? (array) config('international.countries') : [];
+    $intlApplicantLocations = array_map(fn ($iso) => ['@type' => 'Country', 'name' => $iso], $intlCountries);
+    $intlJobLocations = array_map(fn ($iso) => [
+        '@type'   => 'Place',
+        'address' => ['@type' => 'PostalAddress', 'addressCountry' => $iso],
+    ], $intlCountries);
 
     // Canal/grupo de WhatsApp de vagas, especifico por pais.
     $whatsappChannels = [
@@ -13,6 +24,7 @@
         'br' => ['url' => 'https://whatsapp.com/channel/0029VaRkVRf6GcGIcaA7LS0S', 'label' => 'canal'],
         'mz' => ['url' => 'https://chat.whatsapp.com/BLXhPWYKjQW4th1arYBvuY?s=cl&p=a&ilr=4', 'label' => 'grupo'],
         'pt' => ['url' => 'https://whatsapp.com/channel/0029VbDbMVCInlqM8SYu2B0q', 'label' => 'canal'],
+        // Ainda nao ha canal proprio para as vagas internacionais: usa o geral (Angola).
     ];
     $whatsappChannel = $whatsappChannels[$countryCode] ?? $whatsappChannels['ao'];
 
@@ -131,6 +143,10 @@
                 "name": {!! json_encode($job['company']) !!},
                 "value": "{{ $jobUrl }}"
             },
+            @if($isInternational)
+            "jobLocation": {!! json_encode($intlJobLocations, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!},
+            "applicantLocationRequirements": {!! json_encode($intlApplicantLocations, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+            @else
             "jobLocation": {
                 "@type": "Place",
                 "address": {
@@ -139,6 +155,7 @@
                     "addressCountry": "{{ $countryISO[$countryCode] }}"
                 }
             }
+            @endif
         }
     ]
 }
@@ -530,7 +547,7 @@
             <div class="whatsapp-cta">
                 <div>
                     <strong>Entre no nosso {{ $whatsappChannel['label'] }} do WhatsApp</strong>
-                    <p class="mb-0">Receba as vagas de emprego em {{ $countryName }} em primeira mão.</p>
+                    <p class="mb-0">Receba as vagas de emprego {{ $isInternational ? 'internacionais e remotas' : 'em ' . $countryName }} em primeira mão.</p>
                 </div>
                 <a href="{{ $whatsappChannel['url'] }}" target="_blank" rel="noopener">
                     <i class="bi bi-whatsapp"></i> Entrar no {{ ucfirst($whatsappChannel['label']) }}
